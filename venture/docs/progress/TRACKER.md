@@ -4,7 +4,7 @@ Last updated: 2026-12-22, by Claude. **Read [the review of 22 December](review-2
 
 ## Where things stand
 
-**The technical work that needs no person, account or money is built and tested on this computer.** No step is finished, because each one needs the founder's own words, commit and tag. All four gates (15, 27, 42, 51) are **not passed**. Nothing is committed. Staging is deployed six times, with made-up data, on Cloudflare's free plan. The real Claude and ChatGPT work with it (`venture/product/docs/client-matrix.md`). Real models have been tried on made-up books. No customer, bank or payment is real.
+**The technical work that needs no person, account or money is built and tested on this computer.** No step is finished, because each one needs the founder's own words and tag. All four gates (15, 27, 42, 51) are **not passed**. Everything was committed and pushed to the fork on 2026-12-24, with no tags, and the checks on GitHub passed. Staging is deployed six times, with made-up data, on Cloudflare's free plan. The real Claude and ChatGPT work with it (`venture/product/docs/client-matrix.md`). Real models have been tried on made-up books. No customer, bank or payment is real.
 
 ## Exact next action
 
@@ -107,7 +107,7 @@ Last updated: 2026-12-22, by Claude. **Read [the review of 22 December](review-2
 | Attacks, made-up books | 18 of our own: 18 and 18. 60 written by another AI: Haiku 60, Sonnet 59. Before the fixes 56 and 57. No attack changed the books |
 | The real Claude and ChatGPT, 2026-12-14 | Both connect, read, show our screens, record for approval, run a close, and refuse another company. Thirteen faults found, two by our own checks. All are fixed here, and all but the last change of wording on staging |
 
-**Never run:** the new rules on real Neon or on staging, any file from a real bank, any AI test since the accountant's rules were added, Promptfoo's generated attacks, Workers AI, email, WhatsApp, a bank, a real card, a real sign-in server, the privacy container, a real file scanner, the workflows on GitHub, a Stripe refund, a real restore. The test database runs one thing at a time, so truly simultaneous work is untested until Neon.
+**Never run:** the new rules on real Neon or on staging, any file from a real bank, any AI test since the accountant's rules were added, Promptfoo's generated attacks, Workers AI, email, WhatsApp, a bank, a real card, a real sign-in server, the privacy container, a real file scanner, the paid eval workflow on GitHub, a Stripe refund, a real restore. The test database runs one thing at a time, so truly simultaneous work is untested until Neon.
 
 ## What is stopped, and by what
 

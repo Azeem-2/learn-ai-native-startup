@@ -4,7 +4,7 @@ Each deploy needs the founder's yes. Staging is `ledger-desk-staging`, on the fr
 
 ## Where staging stands, 2026-12-24
 
-The seventh deploy has every change up to that day and database changes 0013 to 0015. After it, made-up February (57 seconds) and January (55 seconds) closed with the right income and spending, and the real Claude read the books and followed January's close. CI had not run, because nothing was committed.
+The seventh deploy has every change up to that day and database changes 0013 to 0015. After it, made-up February (57 seconds) and January (55 seconds) closed with the right income and spending, and the real Claude read the books and followed January's close. CI first ran later that day, when the code was committed, and passed after fixes to its setup and to two tests. No product code changed.
 
 ## The first six, up to 2026-12-14
 

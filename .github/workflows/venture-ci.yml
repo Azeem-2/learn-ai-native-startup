@@ -25,6 +25,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm, cache-dependency-path: venture/package-lock.json }
       - run: npm ci --legacy-peer-deps
+      - name: The privacy filter's own packages, which the type check reads
+        run: npm ci
+        working-directory: venture/product/privacy-filter
+      - name: The Cloudflare types, which are generated and never committed
+        run: npx cf workers types
+        working-directory: venture/product
       - run: npm run typecheck -w @ledger-desk/product
       - name: The walls between companies
         run: npm run test:walls -w @ledger-desk/product
@@ -59,7 +65,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm, cache-dependency-path: venture/package-lock.json }
       - run: npm ci --legacy-peer-deps
-      - run: for d in toolkit/*/; do (cd "$d" && npm run typecheck && npm test) || exit 1; done
+      - run: for d in toolkit/*/; do (cd "$d" && npm run types --if-present && npm run typecheck && npm test) || exit 1; done
   rules:
     name: rules
     runs-on: ubuntu-latest

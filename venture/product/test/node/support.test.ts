@@ -134,7 +134,11 @@ describe("the founder's weekly brief", () => {
     expect(text).toContain(`${late.id}: 9 days left`);
     expect(text).toContain(`${late.id}: 1 messages open, 1 late`);
     expect(text).toContain(`${demo.id}: 1 messages open`);
-    expect(text.split("Renewals")[0]).not.toContain("2 compan"); // the sandbox isn't counted as a customer
+    // Every file shares one database, so the check is what the demo adds, not a total. A week on, today's shops are in the figures.
+    const counted = async () => Number(/of (\d+) compan/.exec((await founderBrief(c.core, new Date(Date.now() + 7 * 86_400_000)))!)![1]), without = await counted();
+    await admin("UPDATE companies SET plan = 'standard' WHERE company_id = $1", [demo.id]);
+    expect(await counted()).toBe(without + 1); // so as a sandbox it wasn't counted as a customer
+    await admin("UPDATE companies SET plan = 'sandbox' WHERE company_id = $1", [demo.id]);
     expect(text).not.toContain("secret words");
   });
   it("stops when the office worker is stopped", async () => { expect(await founderBrief(testCore({ workerStopped: async (w) => (w === "office" ? "stopped" : null) }).core, new Date())).toBe(null); });

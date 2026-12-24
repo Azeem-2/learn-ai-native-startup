@@ -60,6 +60,8 @@ describe("changing the signing key", () => {
     await expect(connectionOf(after(), other.id, "bank-feed")).rejects.toThrow(); // another company was not touched
     const [sso] = await admin(`SELECT "oidcConfig" AS c FROM auth."ssoProvider" WHERE "organizationId" = $1`, [shop.id]);
     expect(await unseal([NEW], "sign-on", "oidc", sso!.c)).toBe("the config");
+    // Every file shares one database, and the sign-in library opens every company's sign-on row: one sealed with this file's key would break the next file.
+    await admin(`DELETE FROM auth."ssoProvider" WHERE "organizationId" = $1`, [shop.id]);
     let signed = "";
     const [job] = await webhookJobs(after(), { id: crypto.randomUUID(), companyId: shop.id, topic: "close.report_ready", body: { period: "2026-03" }, correlationId: "", at: "" });
     await sendWebhook(after(), job!, async (_u, init) => { const h = init!.headers as Record<string, string>; signed = `${h["webhook-signature"]}|${h["webhook-id"]}.${h["webhook-timestamp"]}.${init!.body}`; return new Response(null, { status: 200 }); });

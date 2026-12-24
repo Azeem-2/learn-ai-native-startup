@@ -1,0 +1,40 @@
+# The weekly run against a live connector, with a real model. IT COSTS MONEY, so it stays off until you turn it on:
+# Settings, Secrets and variables, Actions:
+#   variable  RUN_PAID_EVALS = yes
+#   variable  CONNECTOR_URL  = the address of /mcp for the Worker you want to test
+#   secrets   CONNECTOR_TOKEN (the sign-in of a made-up company) and ANTHROPIC_API_KEY (one with a spending limit)
+name: Connector evals
+on:
+  schedule: [{ cron: "0 6 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evals:
+    if: vars.RUN_PAID_EVALS == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24" }
+      - run: npm ci --legacy-peer-deps
+        working-directory: venture
+      - run: npm ci # everything it brings is pinned, because the next step holds two keys
+        working-directory: venture/product/evals/runner
+      - name: Ask the model
+        env:
+          CONNECTOR_URL: ${{ vars.CONNECTOR_URL }}
+          CONNECTOR_TOKEN: ${{ secrets.CONNECTOR_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PROMPTFOO_DISABLE_TELEMETRY: "1"
+        run: evals/runner/node_modules/.bin/promptfoo eval -c evals/connector/promptfooconfig.yaml -o evals/connector/results.json --no-cache --no-table || true
+      - name: Judge it by our own target
+        run: node evals/connector/report.ts --record connector
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: connector-evals, path: venture/product/evals/connector/reports/, if-no-files-found: ignore }

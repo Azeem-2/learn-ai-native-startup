@@ -1,0 +1,77 @@
+# Runs on every push and pull request. It needs no key, calls no model and deploys nothing.
+# To make it block merges: your fork on GitHub, Settings, Rules, New branch ruleset, target main,
+# "Require status checks to pass", and add: product, workers, toolkit, rules.
+name: Venture checks
+on:
+  push:
+    paths: ["venture/**", ".github/workflows/venture-ci.yml"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: venture
+jobs:
+  product:
+    name: product
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: npm, cache-dependency-path: venture/package-lock.json }
+      - run: npm ci --legacy-peer-deps
+      - run: npm run typecheck -w @ledger-desk/product
+      - name: The walls between companies
+        run: npm run test:walls -w @ledger-desk/product
+      - name: Every other test, and the recorded evals
+        run: npm test -w @ledger-desk/product && npm run evals:check -w @ledger-desk/product
+      - name: The built files match their sources
+        run: npm run build -w @ledger-desk/product && git diff --exit-code -- product plugin
+      - name: Known security problems in what we install
+        run: |
+          npm audit --audit-level=high --omit=dev
+          (cd product/privacy-filter && npm audit --audit-level=high --omit=dev)
+          (cd product/evals/runner && npm audit --audit-level=high)
+  workers:
+    name: workers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: npm, cache-dependency-path: venture/package-lock.json }
+      - run: npm ci --legacy-peer-deps
+      - name: The whole Worker in Cloudflare's runtime, with scripted model answers
+        run: npm run test:worker -w @ledger-desk/product
+  toolkit:
+    name: toolkit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: npm, cache-dependency-path: venture/package-lock.json }
+      - run: npm ci --legacy-peer-deps
+      - run: for d in toolkit/*/; do (cd "$d" && npm run typecheck && npm test) || exit 1; done
+  rules:
+    name: rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 } # the record's history is part of what is checked
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24" }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with: { package_json_file: venture/ksor/package.json }
+      - run: node .agents/skills/format-checker/check.mjs
+        working-directory: venture/ksor
+      - run: pnpm install --frozen-lockfile --ignore-scripts && pnpm exec ksor build
+        working-directory: venture/ksor

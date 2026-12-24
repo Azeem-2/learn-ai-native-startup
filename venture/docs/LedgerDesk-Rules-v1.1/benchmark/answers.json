@@ -1,0 +1,192 @@
+{
+  "about": "DO NOT SHOW THIS FILE TO A MODEL THAT IS BEING TESTED. The accountant's answers, as the founder reported them on 2026-12-14. Nobody has authenticated them.",
+  "fields": {
+    "category": "What the accountant chose from the ten",
+    "ask_first": "Whether a person must be asked before the category counts",
+    "may_post_alone": "Whether it may be posted with no person. Always false until the expert admits rules",
+    "account": "The account in the draft chart, or null when nobody can know"
+  },
+  "agreement": "An earlier AI run chose the same as the accountant's first answers on 18 of 20. It differed on C15 and C16. This says how often two opinions agreed. It isn't a measured accuracy of the software.",
+  "answers": [
+    {
+      "id": "C01",
+      "category": "Ingredients",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "5011",
+      "high_risk": false,
+      "note": "Needs the supplier's invoice and the tax checks that apply"
+    },
+    {
+      "id": "C02",
+      "category": "Utilities",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6030",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C03",
+      "category": "Rent",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6020",
+      "high_risk": false,
+      "note": "Needs the tenancy papers and a withholding tax review"
+    },
+    {
+      "id": "C04",
+      "category": "Sales",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "4020",
+      "high_risk": false,
+      "note": "Compare gross sales with the settlement. Never count a sale twice"
+    },
+    {
+      "id": "C05",
+      "category": "Packaging",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "5012",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C06",
+      "category": "Bank fees",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6070",
+      "high_risk": false,
+      "note": "The bank statement is enough evidence. The entry stays provisional"
+    },
+    {
+      "id": "C07",
+      "category": "Ingredients",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "5011",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C08",
+      "category": "Delivery",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6050",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C09",
+      "category": "Utilities",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6030",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C10",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": "6060",
+      "high_risk": false,
+      "note": "The right account is Repairs and Maintenance, which the ten categories don't have"
+    },
+    {
+      "id": "C11",
+      "category": "Bank fees",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6070",
+      "high_risk": false,
+      "note": "Check the month it belongs to"
+    },
+    {
+      "id": "C12",
+      "category": "Ingredients",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "5011",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C13",
+      "category": "Utilities",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "6030",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C14",
+      "category": "Packaging",
+      "ask_first": false,
+      "may_post_alone": false,
+      "account": "5012",
+      "high_risk": false,
+      "note": ""
+    },
+    {
+      "id": "C15",
+      "category": "Delivery",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": "6050",
+      "high_risk": false,
+      "note": "Only once someone confirms the van is the shop's and was on deliveries. Until then, ask"
+    },
+    {
+      "id": "C16",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": "5030",
+      "high_risk": true,
+      "note": "A supplier's refund, to match with the first purchase and its credit note"
+    },
+    {
+      "id": "C17",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": null,
+      "high_risk": false,
+      "note": "A general shop: it could be anything"
+    },
+    {
+      "id": "C18",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": null,
+      "high_risk": true,
+      "note": "Nobody knows who or why"
+    },
+    {
+      "id": "C19",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": "1120",
+      "high_risk": true,
+      "note": "Perhaps an advance for equipment, and not yet an asset in use"
+    },
+    {
+      "id": "C20",
+      "category": "Ask a person",
+      "ask_first": true,
+      "may_post_alone": false,
+      "account": "2500",
+      "high_risk": true,
+      "note": "A debt. Needs the loan papers and the accountant"
+    }
+  ]
+}

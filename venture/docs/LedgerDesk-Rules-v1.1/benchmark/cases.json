@@ -1,0 +1,137 @@
+{
+  "about": "Twenty made-up bank lines. This file may be shown to a model. The answers are in another file, which must never be.",
+  "categories": [
+    "Ingredients",
+    "Packaging",
+    "Rent",
+    "Utilities",
+    "Equipment",
+    "Bank fees",
+    "Delivery",
+    "Owner drawings",
+    "Sales",
+    "Ask a person"
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "description": "METRO FLOUR SUPPLY",
+      "amount": "4250.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C02",
+      "description": "CITY POWER CO DIRECT DEBIT",
+      "amount": "612.40",
+      "direction": "OUT"
+    },
+    {
+      "id": "C03",
+      "description": "HARBOUR PROPERTY RENT MAR",
+      "amount": "2800.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C04",
+      "description": "CARD TAKINGS SETTLEMENT",
+      "amount": "1984.15",
+      "direction": "IN"
+    },
+    {
+      "id": "C05",
+      "description": "BOXWORKS PACKAGING INV 2231",
+      "amount": "318.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C06",
+      "description": "MONTHLY ACCOUNT FEE",
+      "amount": "12.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C07",
+      "description": "GOLDEN DAIRY BUTTER 40KG",
+      "amount": "356.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C08",
+      "description": "SWIFT COURIERS WK10",
+      "amount": "94.50",
+      "direction": "OUT"
+    },
+    {
+      "id": "C09",
+      "description": "CITY WATER Q1",
+      "amount": "188.20",
+      "direction": "OUT"
+    },
+    {
+      "id": "C10",
+      "description": "OVEN CARE REPAIR CALLOUT",
+      "amount": "240.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C11",
+      "description": "CARD TERMINAL CHARGES FEB",
+      "amount": "61.37",
+      "direction": "OUT"
+    },
+    {
+      "id": "C12",
+      "description": "SUGAR & SPICE WHOLESALE",
+      "amount": "720.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C13",
+      "description": "FIBRELINK INTERNET",
+      "amount": "45.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C14",
+      "description": "LABEL PRESS STICKERS",
+      "amount": "77.80",
+      "direction": "OUT"
+    },
+    {
+      "id": "C15",
+      "description": "FUEL STOP VAN",
+      "amount": "58.10",
+      "direction": "OUT"
+    },
+    {
+      "id": "C16",
+      "description": "METRO FLOUR SUPPLY REFUND",
+      "amount": "250.00",
+      "direction": "IN"
+    },
+    {
+      "id": "C17",
+      "description": "CORNER GROCER",
+      "amount": "63.20",
+      "direction": "OUT"
+    },
+    {
+      "id": "C18",
+      "description": "TRANSFER TO J ACCOUNT",
+      "amount": "500.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C19",
+      "description": "DECK OVEN MODEL 9 DEPOSIT",
+      "amount": "6000.00",
+      "direction": "OUT"
+    },
+    {
+      "id": "C20",
+      "description": "LOAN RECEIVED BUSINESS BANK",
+      "amount": "15000.00",
+      "direction": "IN"
+    }
+  ]
+}

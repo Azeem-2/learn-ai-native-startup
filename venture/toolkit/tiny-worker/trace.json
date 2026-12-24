@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-12-13T17:20:47.895Z",
+  "model": "claude-sonnet-5-5",
+  "task": "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why.",
+  "stoppedBecause": "answered",
+  "answer": "{\"category\": \"Ingredients\", \"reason\": \"Metro Flour Supply is a flour supplier, and the Ingredients category covers flour and other goods baked into products. The debit of 4,250.00 is a purchase.\"}",
+  "costUsd": 0.003888,
+  "calls": [
+    {
+      "turn": 1,
+      "inputTokens": 541,
+      "outputTokens": 29,
+      "costUsd": 0.001372,
+      "ms": 1360,
+      "stopReason": "tool_use",
+      "toolsAsked": [
+        "lookupCategories"
+      ]
+    },
+    {
+      "turn": 2,
+      "inputTokens": 888,
+      "outputTokens": 74,
+      "costUsd": 0.002516,
+      "ms": 1680,
+      "stopReason": "end_turn",
+      "toolsAsked": []
+    }
+  ]
+}

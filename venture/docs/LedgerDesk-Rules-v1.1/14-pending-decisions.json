@@ -1,0 +1,97 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Open. None of these has been decided. P1 to P9 come from the founder's brief. P10 to P13 came up while building.",
+  "decisions": [
+    {
+      "id": "P1",
+      "question": "What is material for a shop with no profit: which base, which percentage, and by month or by year?",
+      "until_then": "No amount is worked out. Every open item counts as material, so it blocks the close.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P2",
+      "question": "What exactly is the 50,000 spike: one payment over it, or a jump of that size over the supplier's average?",
+      "until_then": "Both readings warn. Both already need the partner.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P3",
+      "question": "Is the 3-point margin warning absolute points, or a relative change?",
+      "until_then": "Both are shown as a note. Nothing is blocked.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P4",
+      "question": "How are 2910 and 2920 shown in the reports, and what is their normal side?",
+      "until_then": "They are on their own lines, and must be zero when a month closes.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P5",
+      "question": "What exactly may the alternate do about locking a month, and who signs that?",
+      "until_then": "The alternate can't lock a month unless the written delegation says so and the operator records it.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P6",
+      "question": "Which law, section, rate and date applies to each tax rule and to keeping records?",
+      "until_then": "Warnings only. No rate is in the product. Nothing is deleted on a timer.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P7",
+      "question": "Are the bakery, grocery and general retail accounts right, and what do hardware, pharmacy and trading need?",
+      "until_then": "The last three get the common accounts only.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P8",
+      "question": "Are the codes marked proposed in the chart right?",
+      "until_then": "They work, and every report marks them as proposed until approved.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P9",
+      "question": "Do you approve this exact version, by its commit and its hash?",
+      "until_then": "No rule posts anything by itself.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P10",
+      "question": "Is the higher sampling rate 40, 45 or 50 percent?",
+      "until_then": "50, the stricter end.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P11",
+      "question": "Over what time are payments to one supplier added together before they are compared with a limit?",
+      "until_then": "All payments to the same name in the same month.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P12",
+      "question": "How many earlier entries make a supplier verified and repeating?",
+      "until_then": "One. With none, a person always confirms. The expert's rule must also name the supplier.",
+      "who": "accountant",
+      "state": "open"
+    },
+    {
+      "id": "P13",
+      "question": "The customer pays PKR 9,000 in the price you chose, and the review costs PKR 7,500. Which price will you test?",
+      "until_then": "The product still charges 9,000 in test mode. 15,000 is in the price file as a proposal.",
+      "who": "founder",
+      "state": "open"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# npx promptfoo@latest eval --env-file .env -o eval-results.json && node report.ts
+# It calls real models and costs money. Estimate: under $0.15 for both models and the judge.
+description: Categorize a bakery's bank line
+prompts: ["Suggest a category for the bank line '{{line}}' and say why."]
+providers:
+  - id: file://provider.ts
+    label: claude-sonnet-5-5
+    config: { model: claude-sonnet-5-5 }
+  - id: file://provider.ts
+    label: claude-haiku-5-5
+    config: { model: claude-haiku-5-5 }
+defaultTest:
+  options:
+    provider: anthropic:messages:claude-opus-5-5 # the judge is not a model being judged
+tests: file://promptfoo.tests.ts

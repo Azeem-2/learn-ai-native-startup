@@ -1,0 +1,279 @@
+{
+  "note": "In US dollars, with PKR 277.26 to the dollar (2026-12-13). The price, the costs of a close and the monthly overhead are the founder's planning figures of 2026-12-14. The rest is a guess by Claude. No customer, price or cost has been measured. Change a value and its source together.",
+  "inputs": {
+    "startingCash": {
+      "value": 300,
+      "source": "guess",
+      "why": "The most the founder will spend before the company pays for itself"
+    },
+    "fixedPerMonth": {
+      "running": {
+        "value": 90.17,
+        "source": "guess",
+        "why": "PKR 25,000 a month, the founder's planning figure for everything that doesn't grow with customers"
+      },
+      "advice": {
+        "value": 0,
+        "source": "guess",
+        "why": "Not in the limit. Get a local quote for a lawyer and an accountant"
+      },
+      "founders": {
+        "value": 0,
+        "source": "guess",
+        "why": "The founder counts no pay for themselves yet. Put your own need here"
+      }
+    },
+    "routes": {
+      "services": {
+        "name": "Catching up old months (sold once)",
+        "pricePerUnit": {
+          "value": 54.1,
+          "source": "guess",
+          "why": "PKR 15,000 for six months late, quoted separately"
+        },
+        "variableCost": {
+          "value": 27.05,
+          "source": "guess",
+          "why": "Two and a half hours of review at PKR 3,000"
+        },
+        "unitsPerCustomer": {
+          "value": 1,
+          "source": "guess",
+          "why": "Once"
+        },
+        "soldOnce": true
+      },
+      "recurring": {
+        "name": "Monthly closes",
+        "pricePerUnit": {
+          "value": 32.46,
+          "source": "guess",
+          "why": "PKR 9,000, the founder's price to test"
+        },
+        "variableCost": {
+          "value": 12.62,
+          "source": "guess",
+          "why": "PKR 3,500: review 2,500, support 500, models 300, servers 200. The payment fee is counted below"
+        },
+        "unitsPerCustomer": {
+          "value": 1,
+          "source": "guess",
+          "why": "One close a month"
+        }
+      },
+      "training": {
+        "name": "Teaching an accounting practice (sold once)",
+        "pricePerUnit": {
+          "value": 90.2,
+          "source": "guess",
+          "why": "PKR 25,000 for half a day"
+        },
+        "variableCost": {
+          "value": 32.46,
+          "source": "guess",
+          "why": "Three hours of the expert"
+        },
+        "unitsPerCustomer": {
+          "value": 1,
+          "source": "guess",
+          "why": "Once"
+        },
+        "soldOnce": true
+      }
+    },
+    "firstSaleMonth": {
+      "services": 1,
+      "recurring": 2,
+      "training": 7
+    },
+    "paidAfterMonths": {
+      "value": 0,
+      "source": "guess",
+      "why": "Paid by card in the month. Invoices would be later"
+    },
+    "feeShare": {
+      "value": 0.03,
+      "source": "guess",
+      "why": "The founder's planning figure for a card payment. A bank transfer costs less"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "Slow",
+      "newCustomers": {
+        "services": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recurring": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "training": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "monthlyLoss": 0.06,
+      "costMore": 0.3
+    },
+    {
+      "name": "Expected",
+      "newCustomers": {
+        "services": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "recurring": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7
+        ],
+        "training": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "monthlyLoss": 0.04,
+      "costMore": 0
+    },
+    {
+      "name": "Fast",
+      "newCustomers": {
+        "services": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7
+        ],
+        "recurring": [
+          0,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23
+        ],
+        "training": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      "monthlyLoss": 0.03,
+      "costMore": -0.2
+    }
+  ],
+  "shares": {
+    "note": "Who would own what, from made-up rounds. Nothing here is an offer, and a qualified adviser checks any real one.",
+    "owners": [
+      [
+        "Builder",
+        50
+      ],
+      [
+        "Expert",
+        50
+      ]
+    ],
+    "rounds": [
+      {
+        "preMoney": 2000000,
+        "raised": 400000,
+        "pool": 0.1
+      },
+      {
+        "preMoney": 8000000,
+        "raised": 2000000,
+        "pool": 0.05
+      },
+      {
+        "preMoney": 30000000,
+        "raised": 8000000,
+        "pool": 0.05
+      }
+    ]
+  }
+}

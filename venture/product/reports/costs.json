@@ -1,0 +1,16 @@
+{
+  "note": "Every figure here is a GUESS until it is replaced by a bill, a quote or a measurement (step 36). Change the value and its source together. Lahore: the reviewer is the founder's PKR 3,000 an hour for planning, and PKR 277.26 was one dollar on 2026-12-13.",
+  "figures": {
+    "usdFor": {
+      "PKR": { "value": 0.003607, "source": "quoted" }
+    },
+    "reviewerUsdPerHour": { "value": 10.82, "source": "guess" },
+    "minutesWhenNotTimed": { "value": 2, "source": "guess" },
+    "runtimeUsdPerJob": { "value": 0.002, "source": "guess" },
+    "privacyFilterUsdPerMonth": { "value": 30, "source": "guess" },
+    "workerUsdPerMonth": {
+      "bookkeeper": { "value": 0, "source": "guess" }
+    },
+    "platformUsdPerMonth": { "value": 90.17, "source": "guess" }
+  }
+}

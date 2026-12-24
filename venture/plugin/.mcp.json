@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ledger-desk": { "type": "http", "url": "https://ledger-desk.example/mcp" }
+  }
+}

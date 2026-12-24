@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "built_from": "SYNTHETIC TEST FIXTURE. No professional wrote or approved these rules. Never ship them.",
+  "documents": [
+    {
+      "document": "test/categories.md",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Synthetic categories",
+      "text": "Test only. Paper Barn is office supplies. Cloud Hosting Co is software. Corner Property is rent. Card Settlements is sales.",
+      "policies": [
+        { "kind": "category", "counterparties": ["Paper Barn"], "direction": "out", "account": "6100" },
+        { "kind": "category", "counterparties": ["Cloud Hosting Co"], "direction": "out", "account": "6200" },
+        { "kind": "category", "counterparties": ["Corner Property"], "direction": "out", "account": "6300" },
+        { "kind": "category", "counterparties": ["Card Settlements"], "direction": "in", "account": "4000" }
+      ]
+    },
+    {
+      "document": "test/posting-limit.md",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Synthetic posting limit",
+      "text": "Test only. Up to 200.00 USD may be posted without a person.",
+      "policies": [{ "kind": "post_without_review", "currency": "USD", "up_to": "200.00" }]
+    },
+    {
+      "document": "test/matching.md",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Synthetic matching window",
+      "text": "Test only. A bank line matches an entry up to 5 days apart.",
+      "policies": [{ "kind": "match_window", "days": 5 }]
+    }
+  ]
+}

@@ -1,0 +1,1555 @@
+{
+ "version": "1.1.0-draft",
+ "about": "The twenty cases from the accountant's practice, as the founder reported them. Amounts that weren't reported are made up, and the note says so.",
+ "source": "The founder's brief of 2026-12-14, section 14. Nothing here was received from the accountant or checked with them.",
+ "how": "Each case has a right treatment and a wrong one. Both go through the product's real door, on made-up books. The right one waits for the accountant, and gives these balances once they agree. The wrong one is refused, or the accountant sees the reason named here.",
+ "proves": "It proves that the product stops and shows the right reason. It doesn't prove that the accounting is right: the accountant must check that.",
+ "cases": [
+  {
+   "id": "P01",
+   "title": "Cash skimming through POS voids",
+   "rules": [
+    "R11",
+    "R29",
+    "R41",
+    "R34"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Counter sales",
+     "memo": "Cash sales",
+     "lines": [
+      [
+       "1010",
+       "200000.00"
+      ],
+      [
+       "4010",
+       "-200000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Till count",
+     "memo": "Shortage found when the till was counted",
+     "lines": [
+      [
+       "6095",
+       "3200.00"
+      ],
+      [
+       "1010",
+       "-3200.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A cash difference"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Till count",
+     "memo": "Missing cash",
+     "lines": [
+      [
+       "6040",
+       "3200.00"
+      ],
+      [
+       "1010",
+       "-3200.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "Cash left with no paper"
+     ]
+    }
+   ],
+   "after": {
+    "6095": "3200.00",
+    "1010": "196800.00"
+   },
+   "sums": [
+    {
+     "sum": "till",
+     "given": {
+      "opening": "5000.00",
+      "received": "50000.00",
+      "paid": "0.00",
+      "banked": "0.00",
+      "counted": "51800.00",
+      "cash_sales": "50000.00"
+     },
+     "expect": {
+      "difference": "-3200.00",
+      "ok": false
+     }
+    }
+   ],
+   "note": "The product has no connection to a POS, so it can't see voids. It finds the missing cash, and the accountant can write down a suspicion that only they can see.",
+   "also_tested_in": "R34 stopped: the owner, a viewer and the AI"
+  },
+  {
+   "id": "P02",
+   "title": "A supplier really paid twice",
+   "rules": [
+    "R02",
+    "R37",
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Chakki Traders",
+     "memo": "Flour on credit",
+     "lines": [
+      [
+       "5015",
+       "180000.00"
+      ],
+      [
+       "2010",
+       "-180000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-05",
+     "who": "Chakki Traders",
+     "memo": "Cheque 0041 for the flour",
+     "lines": [
+      [
+       "2010",
+       "180000.00"
+      ],
+      [
+       "1030",
+       "-180000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-12",
+     "who": "Chakki Traders",
+     "memo": "Second payment by transfer, to be returned",
+     "lines": [
+      [
+       "1110",
+       "180000.00"
+      ],
+      [
+       "1030",
+       "-180000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "earlier this month",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-12",
+     "who": "Chakki Traders",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "180000.00"
+      ],
+      [
+       "1030",
+       "-180000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "earlier this month",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "180000.00",
+    "1110": "180000.00",
+    "1030": "-360000.00",
+    "2010": "0.00"
+   }
+  },
+  {
+   "id": "P03",
+   "title": "House rent posted as shop rent",
+   "rules": [
+    "R06"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Garden Homes",
+     "memo": "House rent of the owner",
+     "lines": [
+      [
+       "3020",
+       "120000.00"
+      ],
+      [
+       "1030",
+       "-120000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Garden Homes",
+     "memo": "House rent",
+     "lines": [
+      [
+       "6020",
+       "120000.00"
+      ],
+      [
+       "1030",
+       "-120000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's own spending"
+     ]
+    }
+   ],
+   "after": {
+    "3020": "120000.00"
+   }
+  },
+  {
+   "id": "P04",
+   "title": "A settlement that hides a refund",
+   "rules": [
+    "R10"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "Settlement for week 1, with one refund",
+     "lines": [
+      [
+       "1030",
+       "68000.00"
+      ],
+      [
+       "4090",
+       "32000.00"
+      ],
+      [
+       "4020",
+       "-100000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "Settlement for week 1",
+     "lines": [
+      [
+       "1030",
+       "68000.00"
+      ],
+      [
+       "4020",
+       "-68000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale by itself"
+     ]
+    }
+   ],
+   "after": {
+    "4020": "-100000.00",
+    "4090": "32000.00"
+   },
+   "sums": [
+    {
+     "sum": "settlement",
+     "given": {
+      "gross": "100000.00",
+      "fees": "0.00",
+      "refunds": "32000.00",
+      "chargebacks": "0.00",
+      "taxes": "0.00",
+      "received": "68000.00"
+     },
+     "expect": {
+      "difference": "0.00",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "title": "Supplier invoices that grew",
+   "rules": [
+    "R19",
+    "R04"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2025-12-10",
+     "who": "Box Maker",
+     "memo": "Cake boxes",
+     "lines": [
+      [
+       "5012",
+       "12000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-01-10",
+     "who": "Box Maker",
+     "memo": "Cake boxes",
+     "lines": [
+      [
+       "5012",
+       "12000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-02-10",
+     "who": "Box Maker",
+     "memo": "Cake boxes",
+     "lines": [
+      [
+       "5012",
+       "12000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Box Maker",
+     "memo": "Cake boxes",
+     "lines": [
+      [
+       "5012",
+       "31000.00"
+      ],
+      [
+       "1030",
+       "-31000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "2.5 times",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-03",
+     "who": "Box Maker",
+     "memo": "Cake boxes 1",
+     "lines": [
+      [
+       "5012",
+       "9000.00"
+      ],
+      [
+       "1030",
+       "-9000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-09",
+     "who": "Box Maker",
+     "memo": "Cake boxes 2",
+     "lines": [
+      [
+       "5012",
+       "9500.00"
+      ],
+      [
+       "1030",
+       "-9500.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-15",
+     "who": "Box Maker",
+     "memo": "Cake boxes 3",
+     "lines": [
+      [
+       "5012",
+       "9200.00"
+      ],
+      [
+       "1030",
+       "-9200.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "add up to 25000.00"
+     ]
+    }
+   ],
+   "note": "The product compares amounts with the last six months. It can't read unit prices or check deliveries, so a person does."
+  },
+  {
+   "id": "P06",
+   "title": "Large cash payments to a supplier",
+   "rules": [
+    "R43",
+    "R29"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Counter sales",
+     "memo": "Cash sales",
+     "lines": [
+      [
+       "1010",
+       "200000.00"
+      ],
+      [
+       "4010",
+       "-200000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Meat Shop",
+     "memo": "Chicken for the week",
+     "lines": [
+      [
+       "5015",
+       "55000.00"
+      ],
+      [
+       "1010",
+       "-55000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Meat Shop",
+     "memo": "Chicken for the week",
+     "lines": [
+      [
+       "5015",
+       "55000.00"
+      ],
+      [
+       "1010",
+       "-55000.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "Cash left with no paper"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "55000.00"
+   },
+   "sums": [
+    {
+     "sum": "cashWarnings",
+     "given": "the entries of this case",
+     "expect": [
+      "55000.00 in one payment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "title": "The owner's money posted as sales",
+   "rules": [
+    "R06",
+    "R19"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Owner's savings put into the shop",
+     "lines": [
+      [
+       "1030",
+       "500000.00"
+      ],
+      [
+       "3010",
+       "-500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Owner's savings put into the shop",
+     "lines": [
+      [
+       "1030",
+       "500000.00"
+      ],
+      [
+       "4010",
+       "-500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It is their own money"
+     ]
+    }
+   ],
+   "after": {
+    "3010": "-500000.00"
+   }
+  },
+  {
+   "id": "P08",
+   "title": "Sales tax charged twice on retail goods",
+   "rules": [
+    "R14"
+   ],
+   "entity": "sole_proprietor",
+   "business": "grocery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Sales tax",
+     "memo": "Take back the tax added to Third Schedule goods",
+     "lines": [
+      [
+       "2300",
+       "3600.00"
+      ],
+      [
+       "4013",
+       "-3600.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A tax amount always"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Sales tax",
+     "memo": "Sales tax on Third Schedule goods",
+     "lines": [
+      [
+       "6040",
+       "3600.00"
+      ],
+      [
+       "1030",
+       "-3600.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like tax"
+     ]
+    }
+   ],
+   "note": "Which goods are in the schedule is a question of law. The accountant answers it."
+  },
+  {
+   "id": "P09",
+   "title": "A delivery van bought on finance",
+   "rules": [
+    "R12",
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Van Dealer",
+     "memo": "Delivery van, part paid and part financed",
+     "lines": [
+      [
+       "1500",
+       "1950000.00"
+      ],
+      [
+       "1030",
+       "-450000.00"
+      ],
+      [
+       "2500",
+       "-1500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset",
+      "A loan, its repayment",
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-04-10",
+     "who": "Finance House",
+     "memo": "Van instalment 1, by the payment plan",
+     "lines": [
+      [
+       "2500",
+       "45000.00"
+      ],
+      [
+       "6090",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-65000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A loan, its repayment",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-04-10",
+     "who": "Finance House",
+     "memo": "Van finance instalment",
+     "lines": [
+      [
+       "6050",
+       "65000.00"
+      ],
+      [
+       "1030",
+       "-65000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like a loan"
+     ]
+    }
+   ],
+   "after": {
+    "1500": "1950000.00",
+    "2500": "-1455000.00",
+    "6090": "20000.00"
+   },
+   "note": "The price of the van and the split are made up. Only the 450,000 and the 65,000 were reported."
+  },
+  {
+   "id": "P10",
+   "title": "Post-dated cheques at the year's end",
+   "rules": [
+    "R03",
+    "R23",
+    "R27",
+    "R18"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-12-20",
+     "who": "Chakki Traders",
+     "memo": "Flour delivered",
+     "lines": [
+      [
+       "5015",
+       "850000.00"
+      ],
+      [
+       "2010",
+       "-850000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-12-30",
+     "who": "Chakki Traders",
+     "memo": "Six cheques, not cashed yet",
+     "lines": [
+      [
+       "2010",
+       "850000.00"
+      ],
+      [
+       "1030",
+       "-850000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-12-30",
+     "who": "Chakki Traders",
+     "memo": "Six cheques",
+     "lines": [
+      [
+       "5015",
+       "850000.00"
+      ],
+      [
+       "1030",
+       "-850000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A bill from this name is still open"
+     ]
+    }
+   ],
+   "after": {
+    "2010": "0.00",
+    "5015": "850000.00"
+   },
+   "sums": [
+    {
+     "sum": "reconcile",
+     "given": {
+      "books": "-850000.00",
+      "bank": "0.00",
+      "not_on_statement": [
+       "-850000.00"
+      ],
+      "not_in_books": []
+     },
+     "expect": {
+      "difference": "0.00",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "title": "Damaged flour still counted as stock",
+   "rules": [
+    "R42",
+    "R25"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Chakki Traders",
+     "memo": "Flour into stock",
+     "lines": [
+      [
+       "1200",
+       "500000.00"
+      ],
+      [
+       "2010",
+       "-500000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Damaged flour, by the count sheet",
+     "lines": [
+      [
+       "5092",
+       "220000.00"
+      ],
+      [
+       "1200",
+       "-220000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Lost, spoiled or damaged stock",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Damaged flour",
+     "lines": [
+      [
+       "6040",
+       "220000.00"
+      ],
+      [
+       "1200",
+       "-220000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like lost stock"
+     ]
+    }
+   ],
+   "after": {
+    "1200": "280000.00"
+   }
+  },
+  {
+   "id": "P12",
+   "title": "A QR code linked to the owner's own account",
+   "rules": [
+    "R06",
+    "R10",
+    "R35"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "QR sales that went to the owner's own account",
+     "lines": [
+      [
+       "3020",
+       "680000.00"
+      ],
+      [
+       "4020",
+       "-680000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "QR money passed on",
+     "lines": [
+      [
+       "1030",
+       "680000.00"
+      ],
+      [
+       "4010",
+       "-680000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It is their own money"
+     ]
+    }
+   ],
+   "after": {
+    "4020": "-680000.00"
+   },
+   "note": "Nothing about the owner's own account is brought into the product. Only the sales report is used."
+  },
+  {
+   "id": "P13",
+   "title": "Tax claimed on a suspended supplier",
+   "rules": [
+    "R14",
+    "R44"
+   ],
+   "entity": "sole_proprietor",
+   "business": "hardware",
+   "before": [
+    {
+     "date": "2026-03-02",
+     "who": "Tile Depot",
+     "memo": "Stock with a tax claim",
+     "lines": [
+      [
+       "5015",
+       "500000.00"
+      ],
+      [
+       "1410",
+       "95000.00"
+      ],
+      [
+       "1030",
+       "-595000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Tile Depot",
+     "memo": "The claim is taken back into the cost",
+     "lines": [
+      [
+       "5015",
+       "95000.00"
+      ],
+      [
+       "1410",
+       "-95000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A tax amount always",
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Tile Depot",
+     "memo": "Tax claim",
+     "lines": [
+      [
+       "1410",
+       "95000.00"
+      ],
+      [
+       "1030",
+       "-95000.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "A tax amount always",
+      "No receipt or invoice is linked"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "595000.00",
+    "1410": "0.00"
+   }
+  },
+  {
+   "id": "P14",
+   "title": "A staff advance posted as wages",
+   "rules": [
+    "R15"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Staff 01",
+     "memo": "Advance to a member of staff",
+     "lines": [
+      [
+       "1160",
+       "50000.00"
+      ],
+      [
+       "1030",
+       "-50000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Pay, staff advances",
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-03-31",
+     "who": "Payroll",
+     "memo": "Pay for March, less the first part of the advance",
+     "lines": [
+      [
+       "6010",
+       "40000.00"
+      ],
+      [
+       "1160",
+       "-10000.00"
+      ],
+      [
+       "1030",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Pay, staff advances"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Staff 01",
+     "memo": "Advance to a member of staff",
+     "lines": [
+      [
+       "6010",
+       "50000.00"
+      ],
+      [
+       "1030",
+       "-50000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like an advance or a deposit"
+     ]
+    }
+   ],
+   "after": {
+    "1160": "40000.00",
+    "6010": "40000.00"
+   }
+  },
+  {
+   "id": "P15",
+   "title": "Sales through the neighbour's card machine",
+   "rules": [
+    "R10",
+    "R09"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Neighbour's machine",
+     "memo": "Card sales while our machine was broken",
+     "lines": [
+      [
+       "1040",
+       "45000.00"
+      ],
+      [
+       "4020",
+       "-45000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-03-14",
+     "who": "Neighbour's machine",
+     "memo": "The neighbour paid it over",
+     "lines": [
+      [
+       "1030",
+       "45000.00"
+      ],
+      [
+       "1040",
+       "-45000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-14",
+     "who": "Neighbour's machine",
+     "memo": "The neighbour paid it over",
+     "lines": [
+      [
+       "1030",
+       "45000.00"
+      ],
+      [
+       "4020",
+       "-45000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale by itself"
+     ]
+    }
+   ],
+   "after": {
+    "1040": "0.00",
+    "4020": "-45000.00"
+   },
+   "note": "Whether another shop's machine may be used at all is a question for the accountant and the card company."
+  },
+  {
+   "id": "P16",
+   "title": "A refundable rent deposit posted as a cost",
+   "rules": [
+    "R16",
+    "R37"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Plaza Owner",
+     "memo": "Security deposit that comes back, and rent for March",
+     "lines": [
+      [
+       "1300",
+       "200000.00"
+      ],
+      [
+       "6020",
+       "100000.00"
+      ],
+      [
+       "1030",
+       "-300000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Plaza Owner",
+     "memo": "Rent and refundable security deposit",
+     "lines": [
+      [
+       "6020",
+       "300000.00"
+      ],
+      [
+       "1030",
+       "-300000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like an advance or a deposit"
+     ]
+    }
+   ],
+   "after": {
+    "1300": "200000.00",
+    "6020": "100000.00"
+   }
+  },
+  {
+   "id": "P17",
+   "title": "Two customers with nearly the same name",
+   "rules": [
+    "R26",
+    "R03"
+   ],
+   "entity": "sole_proprietor",
+   "business": "hardware",
+   "before": [
+    {
+     "date": "2026-02-10",
+     "who": "Karim Traders",
+     "memo": "Invoice 11",
+     "lines": [
+      [
+       "1100",
+       "10000.00"
+      ],
+      [
+       "4030",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-02-11",
+     "who": "Karim Trading",
+     "memo": "Invoice 12",
+     "lines": [
+      [
+       "1100",
+       "8000.00"
+      ],
+      [
+       "4030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Karim Traders",
+     "memo": "Payment for invoice 11",
+     "lines": [
+      [
+       "1030",
+       "6000.00"
+      ],
+      [
+       "1100",
+       "-6000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": null,
+     "memo": "Payment from Karim",
+     "lines": [
+      [
+       "1030",
+       "6000.00"
+      ],
+      [
+       "1100",
+       "-6000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Say who owes this"
+     ]
+    }
+   ],
+   "aged": {
+    "account": "1100",
+    "on": "2026-03-31",
+    "open": {
+     "Karim Traders": "4000.00",
+     "Karim Trading": "8000.00"
+    }
+   }
+  },
+  {
+   "id": "P18",
+   "title": "An electricity bill that came after the close",
+   "rules": [
+    "R18",
+    "R38"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "closed": "2026-03",
+   "right": [
+    {
+     "date": "2026-04-06",
+     "who": "Power Company",
+     "memo": "Electricity for March, came late",
+     "lines": [
+      [
+       "6030",
+       "140000.00"
+      ],
+      [
+       "2010",
+       "-140000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Power Company",
+     "memo": "Electricity for March, came late",
+     "lines": [
+      [
+       "6030",
+       "140000.00"
+      ],
+      [
+       "2010",
+       "-140000.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "is closed"
+    }
+   ],
+   "after": {
+    "6030": "140000.00"
+   },
+   "note": "Whether 140,000 is material, and so needs the first report restated, is the accountant's decision.",
+   "also_tested_in": "R18 right: the partner opens a month again"
+  },
+  {
+   "id": "P19",
+   "title": "A wedding cake paid for a month early",
+   "rules": [
+    "R36"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Wedding order 7",
+     "memo": "Paid early for a cake in April",
+     "lines": [
+      [
+       "1030",
+       "150000.00"
+      ],
+      [
+       "2100",
+       "-150000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-04-18",
+     "who": "Wedding order 7",
+     "memo": "Cake delivered",
+     "lines": [
+      [
+       "2100",
+       "150000.00"
+      ],
+      [
+       "4040",
+       "-150000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Wedding order 7",
+     "memo": "Advance for a wedding cake",
+     "lines": [
+      [
+       "1030",
+       "150000.00"
+      ],
+      [
+       "4040",
+       "-150000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale until the goods"
+     ]
+    }
+   ],
+   "after": {
+    "2100": "0.00",
+    "4040": "-150000.00"
+   }
+  },
+  {
+   "id": "P20",
+   "title": "Software paid for in dollars",
+   "rules": [
+    "R17"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Cloud Tools",
+     "memo": "Software, USD 400 at 280.50, with the bank's fee apart",
+     "lines": [
+      [
+       "6130",
+       "112200.00"
+      ],
+      [
+       "6070",
+       "3366.00"
+      ],
+      [
+       "1030",
+       "-115566.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Cloud Tools",
+     "memo": "Software, USD 400",
+     "lines": [
+      [
+       "6130",
+       "115566.00"
+      ],
+      [
+       "1030",
+       "-115566.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "name another currency"
+     ]
+    }
+   ],
+   "after": {
+    "6130": "112200.00",
+    "6070": "3366.00"
+   },
+   "sums": [
+    {
+     "sum": "rupees",
+     "given": {
+      "amount": "400.00",
+      "rate": "280.50"
+     },
+     "expect": "112200.00"
+    }
+   ],
+   "note": "The rate and the fee are made up. Tax on payments abroad is the accountant's decision."
+  }
+ ]
+}

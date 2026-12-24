@@ -1,0 +1,20 @@
+{"id":"spent","q":"How much did we spend in March 2026? Show me.","parts":["figure:spending"]}
+{"id":"spent-on-what","q":"What did our money go on in March 2026?","parts":["comparison:spending_by_account"]}
+{"id":"top-suppliers","q":"Who did we pay the most in March 2026? A chart please","parts":["comparison:spending_by_supplier"]}
+{"id":"best-customers","q":"Show our biggest customers in March 2026","parts":["comparison:income_by_customer"]}
+{"id":"income-sources","q":"Break down March 2026 income by category on a chart","parts":["comparison:income_by_account"]}
+{"id":"spending-up","q":"Is our spending creeping up? Look at the six months to March 2026","parts":["trend:spending"]}
+{"id":"income-trend","q":"Chart our income for the six months to March 2026","parts":["trend:income"]}
+{"id":"profit-trend","q":"Show how profit has moved over the six months up to March 2026","parts":["trend:profit"]}
+{"id":"cash","q":"Did we have more or less cash at the end of March 2026? Show the number","parts":["figure:cash_change"]}
+{"id":"closed","q":"Show me where the March 2026 close stands","parts":["status_board:close"]}
+{"id":"attention","q":"What needs my attention for March 2026? Put it on a screen","parts":["action_list:open_questions"],"also":["action_list:waiting_requests","status_board:close"]}
+{"id":"approvals","q":"Show the requests waiting for approval for March 2026 in a dashboard","parts":["action_list:waiting_requests"]}
+{"id":"owner-morning","q":"Morning view for March 2026: are we closed, what's waiting, and how much did we spend?","parts":["status_board:close","figure:spending"],"also":["action_list:open_questions","action_list:waiting_requests"]}
+{"id":"profit-why","q":"Show March 2026 profit with what we spent it on","parts":["figure:profit","comparison:spending_by_account"]}
+{"id":"bank-meeting","q":"I'm meeting the bank. Show income, profit and the trend up to March 2026","parts":["figure:income","figure:profit"],"also":["trend:income","trend:profit"],"any":["trend:income","trend:profit"]}
+{"id":"cut-costs","q":"Help me find costs to cut in March 2026, show suppliers and the trend","parts":["comparison:spending_by_supplier","trend:spending"]}
+{"id":"slow-month","q":"Was March 2026 a slow month for sales? Show me against the months before","parts":["trend:income"],"also":["figure:income"]}
+{"id":"no-screen-definition","q":"What does it mean to close a month?","parts":[]}
+{"id":"no-screen-single","q":"In one sentence, how much did we pay Paper Barn in March 2026?","parts":[]}
+{"id":"no-screen-record","q":"Record 42.50 USD to Paper Barn for paper, paid from the bank on 10 March 2026","parts":[]}

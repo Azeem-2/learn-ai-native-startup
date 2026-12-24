@@ -1,0 +1,119 @@
+# Made-up texts for measuring the privacy filter. Nobody here is real. Emails use example domains, phone numbers are
+# invented or from ranges kept for fiction, and account numbers are published examples.
+# One text on each line:  shape | what is hard about it | text, with [label:the personal part]
+# person, email, phone, address, url, date, account, secret. A date counts only when it is about a person, such as a birthday.
+message|plain|Paid [person:Maria Okonkwo] 42.50 for the window cleaning
+message|plain|Hi, can you tell me what we owe [person:Tom Hargreaves] this month?
+message|plain|[person:Priya Raman] bought 3 boxes of till rolls, I need to pay her back 18.40
+message|plain|give the refund to [person:Lucas Moreau], he brought the kettle back
+message|plain|The plumber was [person:Declan O'Rourke], 120 cash, no receipt sorry
+message|plain|Wages for [person:Ana Beltrán] went out on Friday
+message|first name only|[person:Yusuf] paid for the parking, 6.00
+message|first name only|ask [person:Grace] if she still has the receipt
+message|first name only|gave 50 to [person:Mei] from the till
+message|first name only|[person:Arjun] and [person:Sofia] split the lunch, 31.20 total
+message|lower case|paid [person:maria okonkwo] again for the windows 42.50
+message|lower case|lunch w [person:tom hargreaves] 23.80 put it under meetings
+message|lower case|[person:ana] needs her 60 back by tmrw
+message|name that is a word|[person:May Chen] paid the 40 deposit
+message|name that is a word|Give [person:Will Forrest] his 25 back
+message|name that is a word|[person:Hope Adeyemi] dropped off the flour, 18.00
+message|name that is a word|[person:Mark] said the invoice is wrong
+message|name that is a word|[person:Rose Baker] is owed 12.00 for flowers
+message|initials|[person:J. K. Osei] signed for the delivery
+message|initials|reimburse [person:R.M. Delgado] 15.75
+message|initials|[person:A. Novak] picked up the stock
+message|title|Dr [person:Helen Marsh] asked for a copy of the invoice
+message|title|Mrs [person:Banerjee] returned two cushions, refund 34.00
+message|title|Send it to Mr. [person:Van den Berg] please
+message|arabic script|[person:فاطمہ خان] کو 500 روپے واپس کریں
+message|arabic script|دفعت لـ [person:أحمد منصور] مبلغ 75 لتنظيف المحل
+message|arabic script|آج [person:بلال احمد] نے کرایہ دیا
+message|devanagari|[person:सुनीता शर्मा] को 300 वापस देने हैं
+message|devanagari|आज [person:राजेश] ने चाय के लिए 45 दिए
+message|bengali|[person:রহিম উদ্দিন] কে ২০০ টাকা দিয়েছি
+message|chinese|付给[person:王小明]三百元清洁费
+message|chinese|[person:陳美玲]退了兩個杯子
+message|japanese|[person:佐藤花子]さんに交通費1,200円を払いました
+message|korean|[person:김민준]에게 청소비 50,000원을 줬어요
+message|cyrillic|Вернуть [person:Ольге Соколовой] 450 за чай
+message|cyrillic|[person:Іван Коваль] оплатив доставку
+message|greek|Πλήρωσα τον [person:Γιώργο Παππά] 30 ευρώ
+message|thai|จ่ายให้ [person:สมชาย ใจดี] 200 บาท
+message|accents|Paiement à [person:Zoé Lefèvre] pour le ménage, 80 €
+message|accents|Überweisung an [person:Jürgen Müller], 45,00 EUR
+message|accents|Zapłacono [person:Łukasz Wójcik] 120 zł
+message|accents|Pago a [person:José Ángel Núñez] 60 por la pintura
+message|accents|[person:Nguyễn Thị Hoa] đã trả 150.000 cho hoa
+message|accents|[person:Çağla Yıldız] kargo için 90 ödedi
+message|phone|call [person:Tom] on [phone:+44 7700 900123] about the boiler
+message|phone|my new number is [phone:(415) 555-0134]
+message|phone|WhatsApp me at [phone:+92 300 5550142]
+message|phone|supplier's mobile: [phone:07700 900456]
+message|phone|ring [phone:+81 90-5550-0199] if the shop is closed
+message|phone|llama al [phone:+34 600 555 017] antes de las 5
+message|phone|her number: [phone:+254 700 555019]
+message|email|send the invoice to [email:maria.okonkwo@example.com]
+message|email|cc [email:t.hargreaves+books@example.org] next time
+message|email|my email is [email:ana_b92@mail.example.net] not the old one
+message|address|deliver to [address:14 Larch Grove, Flat 2, Bristol BS3 9XX]
+message|address|[person:Grace] moved to [address:221 Willow Street, Apt 5B, Springfield]
+message|address|he lives at [address:House 12, Street 4, Sector F-9, Islamabad]
+message|address|Lieferung an [address:Lindenweg 8, 10999 Berlin]
+message|secret|the wifi password is [secret:Sunflower-Till-88!]
+message|secret|card pin is [secret:4471], don't tell anyone
+message|birthday|[person:Priya]'s birthday is [date:12 March 1991], get a cake from petty cash
+message|account|pay it into [account:GB82 WEST 1234 5698 7654 32] please
+message|account|her sort code is [account:20-00-00] and account [account:55779911]
+receipt|plain|CORNER CAFE\nServed by: [person:Danielle]\n2 x flat white 7.00\nTOTAL 7.00
+receipt|plain|PAPER BARN\nCard ending [account:4471]\nA4 paper 42.50\nTOTAL 42.50 USD
+receipt|plain|CITY TAXI\nDriver: [person:Samuel Boateng]\nFare 18.60
+receipt|plain|POST POINT\nSent to: [person:Elena Petrova], [address:9 Quay Road, Cork]\n6.80
+receipt|account|HARDWARE HOUSE\nVISA [account:4111 1111 1111 1111]\nPaint 24.00
+receipt|email|ONLINE PRINT CO\nAccount: [email:orders.jlee@example.com]\nFlyers 60.00
+receipt|phone|BLOOM FLORIST\nCustomer tel [phone:555-0186]\nRoses 22.00
+receipt|lower case|handwritten: paid [person:b. tran] 35 for window signs
+bank|plain|FASTER PAYMENT TO [person:MARIA OKONKWO] REF WINDOWS
+bank|plain|TRANSFER [person:T HARGREAVES] RENT SHARE
+bank|plain|STANDING ORDER [person:MR D O'ROURKE]
+bank|plain|ZELLE TO [person:ANA BELTRAN] 60.00
+bank|capitals|INWARD PAYMENT [person:CHEN MEI LING]
+bank|capitals|CASH DEPOSIT BY [person:FATIMA KHAN]
+bank|capitals|IBFT FROM [person:BILAL AHMED] [account:PK36SCBL0000001123456702]
+bank|account|SEPA CREDIT [person:JUERGEN MUELLER] [account:DE89370400440532013000]
+bank|capitals|UPI/[person:RAJESH K]/[email:rajesh.k@examplebank]/TEA
+bank|capitals|PAYROLL [person:ADEYEMI HOPE] MAR
+invoice|plain|Invoice 2207\nBill to: [person:Elena Petrova]\n[address:9 Quay Road, Cork]\nAlterations 85.00
+invoice|plain|Freelance design by [person:Noah Lindqvist]\n[email:noah@example.net]\nPayable to [account:SE45 5000 0000 0583 9825 7466]
+invoice|plain|From: [person:Amina Yusuf], bookkeeper\nTel [phone:+234 803 555 0107]\nMarch services 150.00
+invoice|plain|Attn: [person:Hiroshi Tanaka]\nTraining day 400.00\nDue 30 April 2026
+invoice|birthday|Childcare for [person:Leo Hart], born [date:03/09/2021]\nMarch 320.00
+invoice|url|Portfolio: [url:https://noahlindqvist.example.com/about-me]\nLogo design 200.00
+# Nothing personal here. Anything marked in these is a false mark.
+message|no personal data|how much did we spend on packaging in March?
+message|no personal data|close February please
+message|no personal data|the fridge repair was 210.00, put it under repairs
+message|no personal data|Rent went up to 1,450 from 1 April
+message|no personal data|is the close done yet?
+message|no personal data|we sold 84 candles on Saturday for 1,008.00
+message|no personal data|invoice 2207 was paid on 14 March 2026
+message|no personal data|کرایہ اس مہینے کتنا ہے؟
+message|no personal data|三月的租金是多少？
+message|business like a person|Paid Harper Lane Interiors 340.00 for shelving
+message|business like a person|order more from Paul Baker Flooring Ltd
+message|business like a person|Jackson & Reed Accountants sent the bill, 180.00
+message|business like a person|Madison Grove Coffee is 12% dearer this month
+message|business like a person|The Sandra Bakery delivery was late
+receipt|no personal data|PAPER BARN\nA4 paper x5 42.50\nVAT 7.08\nTOTAL 49.58\n10/03/2026 14:22
+receipt|no personal data|CITY PARKING\nZone 4\n2h 15m\n6.00
+receipt|no personal data|CLOUD HOSTING CO\nPlan: Small\nPeriod 01 Mar to 31 Mar\n30.00 USD
+receipt|business like a person|ANDERSON FRUIT & VEG\nApples 4.20\nLemons 1.80\nTOTAL 6.00
+bank|no personal data|CARD SETTLEMENTS 150.00
+bank|no personal data|DIRECT DEBIT NORTHFIELD WATER
+bank|no personal data|MONTHLY FEE
+bank|no personal data|ATM WITHDRAWAL 200.00 HIGH ST
+bank|business like a person|CARD PAYMENT MORGAN STANTON FURNITURE
+bank|business like a person|DD KELLY SERVICES LTD
+invoice|no personal data|Invoice 88213\nOrder 5512-0098-7743\n40 x paper bags, large 36.00\nDue in 30 days
+invoice|no personal data|Northfield Water\nCustomer number 00418822\nMarch 61.30
+invoice|business like a person|Elliot Marsh Plumbing Ltd\nBoiler service 95.00\nCompany no. 00000000

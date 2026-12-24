@@ -1,0 +1,10 @@
+{
+  "name": "ledger-desk-venture",
+  "private": true,
+  "type": "module",
+  "workspaces": ["product", "toolkit/*"],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "package": "LedgerDesk-Rules-v1.1",
+  "version": "1.1.0-draft",
+  "status": "Draft. Not approved.",
+  "package_sha256": "a0862ac6bb72836fbcc5c8d34a4a6fc680a0a575e805816b00b74c798214db18",
+  "how_to_check": "Line endings are read as a single newline. The package fingerprint is the SHA-256 of every line \"sha256  file\" below, in this order.",
+  "commit": null,
+  "commit_note": "Not committed. Only the founder commits. Afterwards, node scripts/stamp-commit.ts prints the commit that holds exactly these files.",
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "0520e9f0510a9334e4de547206635575e7f977a28deaaf0006405a54fa9d4563"
+    },
+    {
+      "file": "01-rules.md",
+      "sha256": "a270f1d16879eb74ed8dd45f7216959ce5494458930a3dde198fd1806fcf4263"
+    },
+    {
+      "file": "02-rules.json",
+      "sha256": "f348f155136bf22037f373f78e02b7e16f4caad239aa6ff07e80735f0b550f3d"
+    },
+    {
+      "file": "03-thresholds.json",
+      "sha256": "c6ea58ade4ecdcbb7b0d2aa6bc243986d8c1c18ae9efaffe6d7da16182be6371"
+    },
+    {
+      "file": "04-chart-of-accounts.json",
+      "sha256": "ca6cb6a7c05a8476cd35dd3efc8a390c6735978bf9aa13c9622bddbc13aae8d2"
+    },
+    {
+      "file": "05-authority.json",
+      "sha256": "a10c51f100faf6a6a1f6cf9c733e14ec6cb13bfd43382bed6a9038096f422b43"
+    },
+    {
+      "file": "06-closing-policy.md",
+      "sha256": "982f8a64ac68dead2234f8994085f56b4c5c0f8a0bb1026da91c6e32e3edf0f6"
+    },
+    {
+      "file": "07-exception-policy.md",
+      "sha256": "e8a053ac6882361ee9adb1c9f351ecd49481be2c89219d3c1769a3b854808e23"
+    },
+    {
+      "file": "08-legal-registry.json",
+      "sha256": "771d9011da2a9abb66a4f6fef16694c0baeb89a7caaee9cb74964572fe8341cc"
+    },
+    {
+      "file": "09-rule-to-source.md",
+      "sha256": "07b8ed955fa1a9b18e3614fffe7f5fc356167b78a621e69bd796984d56e1806f"
+    },
+    {
+      "file": "10-rule-to-test.md",
+      "sha256": "e2bfb9221683a2a55e22560199663c1674ea1f5872f594b8e2fe5be766d0d117"
+    },
+    {
+      "file": "11-benchmark.md",
+      "sha256": "f12ce5497b8e99e2eab50d4df3bc6af0b6ee5bc1001f45d41c4afad6a3d1d494"
+    },
+    {
+      "file": "12-professional-cases.json",
+      "sha256": "d37be12f55a637f66350a5dce82cbf90619013305d76cd17888dfa96953fee28"
+    },
+    {
+      "file": "13-development-cases.json",
+      "sha256": "6ea08975ca174142794cb5c345cd6563f920dd899d84e41b8a5441348f30bcfd"
+    },
+    {
+      "file": "14-pending-decisions.json",
+      "sha256": "c961d01111102ca3551bb404a033e40bdb44b9c6375d54da0e2e0e0cd7b29e98"
+    },
+    {
+      "file": "15-pilot-acceptance.json",
+      "sha256": "905e057b79496a046e6391b2715de3683f933d76e91225e11c6c0fc914c8cc12"
+    },
+    {
+      "file": "16-approval-form.md",
+      "sha256": "db709f65c20f588f2c4f52140475515365797ce9d5881c937c3b64f293fc99de"
+    },
+    {
+      "file": "17-change-log.md",
+      "sha256": "4632ad8c6075c37010dc48f24cafffe5014572ebd5b91aa344b90f2421a1fb74"
+    },
+    {
+      "file": "provenance.md",
+      "sha256": "902ba7f3e39676c7be80823e47f48833067e8ae5e5b5725bcd611f2fa13c687f"
+    },
+    {
+      "file": "benchmark/cases.json",
+      "sha256": "e157100ba897dc4ea43c5d8c55864cf69f60c572b8e319732ecc3a2c870698ce"
+    },
+    {
+      "file": "benchmark/answers.json",
+      "sha256": "bf7a56aa795dc17bb9b67716e3397a34bd33df6033900a1ee2de47bb2cbde5e1"
+    }
+  ],
+  "drafts": [
+    {
+      "file": "ksor/knowledge/rules/r01-bank-transaction-allocation.md",
+      "sha256": "aaf0a63074e4a1a28798d0ad355607184f2ef2f1a72352a6e4bf70c7f796de0c"
+    },
+    {
+      "file": "ksor/knowledge/rules/r02-duplicate-transaction-prevention.md",
+      "sha256": "a86ff8cc415d1a78fe3a6fce4c693fee28df679ffb1ac9a7ac1e535ab18d3bd6"
+    },
+    {
+      "file": "ksor/knowledge/rules/r03-ambiguous-transaction-matching.md",
+      "sha256": "ba9732d1707f3f11057043a013bdfa0a2e5185cd5240094c903b83171e94c1aa"
+    },
+    {
+      "file": "ksor/knowledge/rules/r04-supplier-based-classification.md",
+      "sha256": "955245bd112f3a6b71e8396866f890fe3004f073165429897998b790ad5ece64"
+    },
+    {
+      "file": "ksor/knowledge/rules/r05-general-retailer-purchases.md",
+      "sha256": "9b94527be4675472c2b1cddb139039e8437d328f04c535f692ba1f10c8c881af"
+    },
+    {
+      "file": "ksor/knowledge/rules/r06-personal-spending.md",
+      "sha256": "22cfa5cc2c66919c8d71929c174a97bbf770cf02dfe2ba5f10522a26e43a2d87"
+    },
+    {
+      "file": "ksor/knowledge/rules/r07-business-expenses-paid-personally.md",
+      "sha256": "e28a6a6be1f3ab05c29d4478247353ca0cd89f6e54e7f8e1eca6fb9d2d289742"
+    },
+    {
+      "file": "ksor/knowledge/rules/r08-supplier-refunds.md",
+      "sha256": "be36fd475220c9c1908898188314e3bccf4ecd19c8d7e8211a7c0cfbd36651d2"
+    },
+    {
+      "file": "ksor/knowledge/rules/r09-internal-bank-transfers.md",
+      "sha256": "0fa719bb85b21c8c2c30e9f9b4eb39eafcd1456e79405c1820ce6e5d12466f2c"
+    },
+    {
+      "file": "ksor/knowledge/rules/r10-card-sales-and-merchant-fees.md",
+      "sha256": "9a05856a32de155e9f52823d8538484fc9c765e86ffabd5517f2be7db86e4c9c"
+    },
+    {
+      "file": "ksor/knowledge/rules/r11-cash-sales-reconciliation.md",
+      "sha256": "1c1da131dfc41d070fa7cd16d19c1817405f47ba0571f9ceff15a29caf0af116"
+    },
+    {
+      "file": "ksor/knowledge/rules/r12-loans-and-financing.md",
+      "sha256": "f602a0a09cb04c12656c679ce0b1b3f46fb3959821c03945c3711d867f27fa86"
+    },
+    {
+      "file": "ksor/knowledge/rules/r13-fixed-assets.md",
+      "sha256": "8f9c67719d8497b2e62d1d644955bd1f04644e0112ab00792818c4a8c0619fa0"
+    },
+    {
+      "file": "ksor/knowledge/rules/r14-sales-tax-treatment.md",
+      "sha256": "3613e4bf94269ca1508000d663bd0d1c3e9f00d49e30022c0066da96c8177186"
+    },
+    {
+      "file": "ksor/knowledge/rules/r15-payroll.md",
+      "sha256": "9c29b2b2ec2a415cc7261ddabe50820af2f382df2b3839cf9edcc8d2b7626c1a"
+    },
+    {
+      "file": "ksor/knowledge/rules/r16-accruals-and-prepayments.md",
+      "sha256": "5c676eaf6ee816f4e8f42e260952c2d0f71c45113a76e2f902c5f0246c7bdc3b"
+    },
+    {
+      "file": "ksor/knowledge/rules/r17-foreign-currency-transactions.md",
+      "sha256": "20bddef58f9c68ba2c50f350821140938075fb1e3ea1b0bb9b3bce7ebb4f2a0b"
+    },
+    {
+      "file": "ksor/knowledge/rules/r18-closed-period-corrections.md",
+      "sha256": "6bf04fdf573a46a521424bb26c350a498aad55e34292dab7571cbb93f117ccb9"
+    },
+    {
+      "file": "ksor/knowledge/rules/r19-large-and-unusual-transactions.md",
+      "sha256": "dbdcb64427340edcb3451901e940964b5ae1b67a8e5dc389605655cd3ec02b73"
+    },
+    {
+      "file": "ksor/knowledge/rules/r20-unresolved-transactions.md",
+      "sha256": "47aec758f4ad48ca31a63553e62394b9b0cad918412c42737f0ce756b33fbc8e"
+    },
+    {
+      "file": "ksor/knowledge/rules/r21-double-entry-accounting.md",
+      "sha256": "acf5aa8379f29b9250e66716d70cce264d19da8a3bb3cdb3129355ab678b3c0d"
+    },
+    {
+      "file": "ksor/knowledge/rules/r22-opening-balances.md",
+      "sha256": "8a45ec26e62998bb8c5f2bb442d2cb85b13e3875b71522c0e648dff2ecfd2340"
+    },
+    {
+      "file": "ksor/knowledge/rules/r23-bank-reconciliation.md",
+      "sha256": "4dc677eaab097a993f8d09e1be5684f263a28f01873f46c0c71b006d020ce5a7"
+    },
+    {
+      "file": "ksor/knowledge/rules/r24-completeness-of-records.md",
+      "sha256": "ddf689756c96b6ba7b648114a0c964ebaa6bde0813f23840d785f3560fa78dec"
+    },
+    {
+      "file": "ksor/knowledge/rules/r25-inventory-accounting.md",
+      "sha256": "dda83329014bce5e37c5834a26b655d7d123d787e0e95b38e56a1c13544f09a6"
+    },
+    {
+      "file": "ksor/knowledge/rules/r26-accounts-receivable.md",
+      "sha256": "aad238106eb069703783080863a6fd5a4058f04a603ba0b616c8d3fa5d2caee6"
+    },
+    {
+      "file": "ksor/knowledge/rules/r27-accounts-payable.md",
+      "sha256": "9c2b52ee3bb4a11fd6f167cba5d11f5ab90f1a860c9fd499e04cf2eca26ad232"
+    },
+    {
+      "file": "ksor/knowledge/rules/r28-depreciation.md",
+      "sha256": "61269f6aef0d3ea3303fe7b48383e2a2112abd9dd1ffd233f843fcdced2f8684"
+    },
+    {
+      "file": "ksor/knowledge/rules/r29-cash-control.md",
+      "sha256": "429caf264f35de6df0b23d499a88db8e0de1763c5cf6d8fba57c45c032ef864a"
+    },
+    {
+      "file": "ksor/knowledge/rules/r30-withholding-taxes.md",
+      "sha256": "fbf58ef3460b19fd374f5737df53aa9faa044b7d11218da3efbc8e2a9fec338c"
+    },
+    {
+      "file": "ksor/knowledge/rules/r31-supporting-evidence.md",
+      "sha256": "97cf22117b2adf386577d9cde4f7308377f508dbd97580abcb07832a58ef5062"
+    },
+    {
+      "file": "ksor/knowledge/rules/r32-audit-trail.md",
+      "sha256": "c00360521af620dfdcbb5daf911f36c7274300b181308242107c3547624b7db0"
+    },
+    {
+      "file": "ksor/knowledge/rules/r33-separation-of-duties.md",
+      "sha256": "b9f8bede35ccd25ee2c800d585cbb4906cf954546c01315c794084f7c38a02d5"
+    },
+    {
+      "file": "ksor/knowledge/rules/r34-data-confidentiality.md",
+      "sha256": "8a0f33faec13c95cf9f68409e2d9e1fd24d510e3ac161fff089c496210c03c28"
+    },
+    {
+      "file": "ksor/knowledge/rules/r35-business-data-separation.md",
+      "sha256": "5be7c484d86150f4fd93e989e7b8610804d011aa0ce2be0d2ffc4c2953002024"
+    },
+    {
+      "file": "ksor/knowledge/rules/r36-customer-advances.md",
+      "sha256": "0fb5bdafa445bf7368c786ced199cf9b87760c5ebc1f638d1694cefc3cd90eb6"
+    },
+    {
+      "file": "ksor/knowledge/rules/r37-supplier-advances.md",
+      "sha256": "132e27c7b08d0a43825e21ac3a384f335d3d73676e50b3bf0e183b1b82ccc2c6"
+    },
+    {
+      "file": "ksor/knowledge/rules/r38-accrued-liabilities.md",
+      "sha256": "98781c45957ea38a077a268515e35679661472d06d0ddd3b2979c132dc7811f5"
+    },
+    {
+      "file": "ksor/knowledge/rules/r39-duplicate-statement-imports.md",
+      "sha256": "d0e7c4ce83a7fc530b7563acd6dd06b053726e8c9f991de68b331f88836d6641"
+    },
+    {
+      "file": "ksor/knowledge/rules/r40-authorized-corrections.md",
+      "sha256": "ddc7bdc2a41c5f1e2e29c5aff087f11f57019946d282a24d1b5a78d4c034246a"
+    },
+    {
+      "file": "ksor/knowledge/rules/r41-petty-cash-and-cash-in-transit.md",
+      "sha256": "3188a909c49af211e5d391d07e099d43abe48b53c65e3f5844278df2bf5a52cd"
+    },
+    {
+      "file": "ksor/knowledge/rules/r42-wastage-spoilage-and-shrinkage.md",
+      "sha256": "3688ecbaa629bf24a1be9bb1610362d5a1732bcc66f9df19360291f1b9f1276b"
+    },
+    {
+      "file": "ksor/knowledge/rules/r43-cash-payment-tax-disallowance-alerts.md",
+      "sha256": "7f10336dd8cc751c6ee6774c433e67ee3532d75a3a797c05c8f6a9591ef7541d"
+    },
+    {
+      "file": "ksor/knowledge/rules/r44-active-taxpayer-list-and-tax-status.md",
+      "sha256": "5a75e87b6d98e414e0ae59e4f0166688e19824f3fe18d50bff18abdbf9767330"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Draft. The founder reported these values from the accountant's answers of 2026-12-14. The accountant hasn't approved this version.",
+  "who": {
+    "ai": {
+      "may": [
+        "Take in documents",
+        "Read receipts",
+        "Match receipts and bank lines",
+        "Find duplicates",
+        "Sort verified, repeating payments",
+        "Prepare provisional entries",
+        "Prepare the bank reconciliation",
+        "Ask the customer for facts",
+        "Find exceptions",
+        "Prepare reports",
+        "Propose a rule change",
+        "Warn about tax",
+        "Look up a tax status through an authorized source"
+      ],
+      "may_not": [
+        "Approve anything",
+        "Lock a month",
+        "Approve or withdraw a rule",
+        "Decide a tax treatment",
+        "Move an entry to another account without evidence",
+        "Write off stock",
+        "Split a loan payment without evidence",
+        "Approve payroll",
+        "Change history",
+        "Decide to launch",
+        "Reach another company",
+        "Say that a professional's papers were checked"
+      ]
+    },
+    "customer": {
+      "may": [
+        "Upload statements and documents",
+        "Confirm facts",
+        "Say what a payment was for",
+        "See their own records",
+        "Ask for a correction",
+        "Dispute a treatment"
+      ],
+      "may_not": [
+        "Approve an entry or a month",
+        "Override a rule",
+        "Change the chart of accounts"
+      ]
+    },
+    "partner": {
+      "may": [
+        "Approve or reject an entry",
+        "Approve and lock a month",
+        "Approve a rule version",
+        "Withdraw a rule",
+        "Settle an exception",
+        "Open a closed month again",
+        "Approve a corrected report"
+      ],
+      "may_not": [
+        "Approve what they asked for themselves"
+      ]
+    },
+    "alternate": {
+      "may": [
+        "Review routine entries",
+        "Check reconciliations",
+        "Ask for facts"
+      ],
+      "only_if_written": [
+        "Lock a month"
+      ],
+      "may_not": [
+        "Approve an entry that needs the partner",
+        "Open a closed month again",
+        "Approve or withdraw a rule",
+        "Change a policy",
+        "Decide a dispute",
+        "Act after the last day of the delegation"
+      ]
+    },
+    "founder": {
+      "may": [
+        "Decide price, product and launch",
+        "Grant and end a reviewer's authority, with written evidence"
+      ],
+      "may_not": [
+        "Approve an entry, a month or a rule"
+      ]
+    }
+  },
+  "always_a_person": [
+    "Owner and related-party transfers",
+    "Director transactions",
+    "Capital contributions",
+    "Loans and financing",
+    "Splitting a loan payment",
+    "Tax payments and penalties",
+    "Sales tax and withholding tax decisions",
+    "Payroll and employee settlements",
+    "Fixed asset additions, disposals and write-offs",
+    "Cash-in-hand adjustments",
+    "Stock shrinkage and abnormal waste",
+    "Foreign currency",
+    "Opening balance adjustments",
+    "Closed-period corrections",
+    "Suspense",
+    "Suspected fraud",
+    "Unusual or unauthorized payments",
+    "Evidence that disagrees with itself"
+  ]
+}

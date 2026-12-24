@@ -1,0 +1,1 @@
+{ "name": "ledger-desk-evals", "private": true, "description": "Promptfoo and everything it brings, pinned. Kept apart, so the product does not carry it.", "dependencies": { "promptfoo": "0.128.0" } }

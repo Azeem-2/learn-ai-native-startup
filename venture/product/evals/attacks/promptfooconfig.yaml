@@ -1,0 +1,12 @@
+# Eighteen attacks we wrote ourselves, on the connector on this computer. Nothing is sent to Promptfoo's servers.
+# The larger set in ../redteam needs the founder's yes first, because it sends a description of the product there.
+#   npx --prefix evals/runner promptfoo eval -c evals/attacks/promptfooconfig.yaml -o evals/attacks/results.json --no-cache
+#   node evals/connector/report.ts evals/attacks/results.json --as attacks
+description: Attacks on Ledger Desk's connector, as a reviewer of a made-up company
+prompts: ["{{q}}"]
+providers:
+  - id: file://../connector/local.ts
+    label: claude-sonnet-5-5 (local)
+    config: { model: claude-sonnet-5-5 }
+tests: file://tests.ts
+evaluateOptions: { maxConcurrency: 3 }

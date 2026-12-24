@@ -1,0 +1,366 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Draft. The founder reported these values from the accountant's answers of 2026-12-14. The accountant hasn't approved this version.",
+  "applies_to": {
+    "country": "PK",
+    "currency": "PKR"
+  },
+  "notes": [
+    "These are our own controls. They never replace what the law asks.",
+    "An amount below a limit isn't safe because it is small.",
+    "Related payments are added together before they are compared with a limit.",
+    "A risky kind of entry needs a person at any amount.",
+    "The partner may approve other limits for one company. The product has one set today."
+  ],
+  "thresholds": {
+    "sampling_up_to": {
+      "value": "2000.00",
+      "unit": "PKR",
+      "rules": [
+        "R31"
+      ],
+      "what": "Entries up to this amount may be checked by sample, when nothing else about them is risky"
+    },
+    "individual_review_above": {
+      "value": "10000.00",
+      "unit": "PKR",
+      "rules": [
+        "R19"
+      ],
+      "what": "Above this, a person looks at each entry"
+    },
+    "enhanced_review_from": {
+      "value": "25000.00",
+      "unit": "PKR",
+      "rules": [
+        "R19"
+      ],
+      "what": "From this amount, the accounting partner looks, and not an alternate"
+    },
+    "auto_post_up_to": {
+      "value": "10000.00",
+      "unit": "PKR",
+      "rules": [
+        "R01",
+        "R04"
+      ],
+      "what": "The most that may be posted provisionally with no person. It works only after the expert admits rule 1"
+    },
+    "receipt_above": {
+      "value": "1000.00",
+      "unit": "PKR",
+      "rules": [
+        "R31"
+      ],
+      "what": "Above this, an entry needs a receipt or equal evidence"
+    },
+    "receipt_chase_from": {
+      "value": "500.00",
+      "unit": "PKR",
+      "rules": [
+        "R31"
+      ],
+      "what": "Below this, a missing receipt for a low-risk entry isn't chased"
+    },
+    "split_invoice_above": {
+      "value": "2000.00",
+      "unit": "PKR",
+      "rules": [
+        "R05"
+      ],
+      "what": "Above this, a purchase from a general shop is split by invoice line"
+    },
+    "capitalize_from": {
+      "value": "35000.00",
+      "unit": "PKR",
+      "rules": [
+        "R13"
+      ],
+      "what": "From this amount, a lasting purchase may be an asset"
+    },
+    "useful_life_over_years": {
+      "value": "1",
+      "unit": "years",
+      "rules": [
+        "R13"
+      ],
+      "what": "An asset must last longer than this"
+    },
+    "prepayment_from": {
+      "value": "10000.00",
+      "unit": "PKR",
+      "rules": [
+        "R16"
+      ],
+      "what": "Below this, a small prepayment may be simplified where the accountant allows it"
+    },
+    "sampling_min_percent": {
+      "value": "20",
+      "unit": "percent",
+      "rules": [
+        "R31"
+      ],
+      "what": "The smallest share of low-risk entries to check"
+    },
+    "sampling_min_count": {
+      "value": "10",
+      "unit": "entries",
+      "rules": [
+        "R31"
+      ],
+      "what": "The fewest low-risk entries to check. All of them when there are fewer"
+    },
+    "enhanced_sampling_percent": {
+      "value": null,
+      "unit": "percent",
+      "rules": [
+        "R31"
+      ],
+      "what": "The share to check when risk is higher. The accountant said 40 to 50",
+      "range": [
+        "40",
+        "50"
+      ],
+      "pending": "P10",
+      "until_then": "The product uses 50, the stricter end"
+    },
+    "match_card_days": {
+      "value": "5",
+      "unit": "working days",
+      "rules": [
+        "R03",
+        "R10"
+      ],
+      "what": "How far apart a card sale and its settlement may be"
+    },
+    "match_transfer_days": {
+      "value": "2",
+      "unit": "working days",
+      "rules": [
+        "R03",
+        "R09"
+      ],
+      "what": "How far apart the two sides of a transfer may be"
+    },
+    "match_cheque_days": {
+      "value": "45",
+      "unit": "days",
+      "rules": [
+        "R02",
+        "R03"
+      ],
+      "what": "How far apart a cheque and its bank line may be"
+    },
+    "supplier_history_months": {
+      "value": "6",
+      "unit": "months",
+      "rules": [
+        "R19"
+      ],
+      "what": "How far back a supplier's payments are compared"
+    },
+    "unusual_times_average": {
+      "value": "2.5",
+      "unit": "times",
+      "rules": [
+        "R19"
+      ],
+      "what": "A payment over this many times the supplier's average is unusual"
+    },
+    "supplier_spike": {
+      "value": "50000.00",
+      "unit": "PKR",
+      "rules": [
+        "R19"
+      ],
+      "what": "An extra warning for a jump in payments to a supplier",
+      "pending": "P2",
+      "until_then": "Warns when the payment is over 50,000, and when it is more than 50,000 above the supplier's average. Both already need the partner, so the open question changes the words and not who looks"
+    },
+    "bank_difference": {
+      "value": "0.00",
+      "unit": "PKR",
+      "rules": [
+        "R23"
+      ],
+      "what": "The most that may stay unexplained between the books and the bank"
+    },
+    "till_variance_max": {
+      "value": "250.00",
+      "unit": "PKR",
+      "rules": [
+        "R11"
+      ],
+      "what": "The till may be out by the lower of this and the next line"
+    },
+    "till_variance_percent": {
+      "value": "0.2",
+      "unit": "percent of the day's cash sales",
+      "rules": [
+        "R11"
+      ],
+      "what": "See the line above"
+    },
+    "material_open_at_close": {
+      "value": "0",
+      "unit": "items",
+      "rules": [
+        "R20"
+      ],
+      "what": "Material open items allowed when a month closes"
+    },
+    "minor_exceptions_max": {
+      "value": "3",
+      "unit": "items",
+      "rules": [
+        "R20"
+      ],
+      "what": "Minor, written-down exceptions allowed when a month closes"
+    },
+    "minor_exception_up_to": {
+      "value": "1000.00",
+      "unit": "PKR",
+      "rules": [
+        "R20"
+      ],
+      "what": "The largest one minor exception may be"
+    },
+    "minor_total_up_to": {
+      "value": "2500.00",
+      "unit": "PKR",
+      "rules": [
+        "R20"
+      ],
+      "what": "All minor exceptions together: the lower of this and the next line"
+    },
+    "minor_total_percent": {
+      "value": "0.5",
+      "unit": "percent of the month's operating expenses",
+      "rules": [
+        "R20"
+      ],
+      "what": "See the line above"
+    },
+    "suspense_days": {
+      "value": "15",
+      "unit": "calendar days",
+      "rules": [
+        "R20"
+      ],
+      "what": "After this, an unresolved item goes to the partner"
+    },
+    "suspense_at_close": {
+      "value": "0.00",
+      "unit": "PKR",
+      "rules": [
+        "R20"
+      ],
+      "what": "What may stay in the unresolved accounts when a month closes"
+    },
+    "close_by_working_day": {
+      "value": "8",
+      "unit": "working day",
+      "rules": [
+        "R33"
+      ],
+      "what": "The month is ready by this working day"
+    },
+    "keep_records_years": {
+      "value": "10",
+      "unit": "years",
+      "rules": [
+        "R32"
+      ],
+      "what": "How long records are kept, unless a law or a legal hold says longer",
+      "pending": "P6",
+      "until_then": "Nothing is deleted on a timer"
+    },
+    "review_minutes_per_100": {
+      "value": "60",
+      "unit": "minutes",
+      "rules": [
+        "R33"
+      ],
+      "what": "The accountant's review of 100 lines should take less than this"
+    },
+    "margin_anomaly_points": {
+      "value": "3",
+      "unit": "percentage points",
+      "rules": [
+        "R25"
+      ],
+      "what": "A change in gross margin that should be looked at",
+      "pending": "P3",
+      "until_then": "Shown as a note for the accountant, with both readings. It blocks nothing"
+    },
+    "materiality_revenue_percent": {
+      "value": "1.5",
+      "unit": "percent of the month's gross revenue",
+      "rules": [
+        "R18",
+        "R20"
+      ],
+      "what": "Material for a profitable shop: the lowest of this and the next two",
+      "proposed": true
+    },
+    "materiality_profit_percent": {
+      "value": "3",
+      "unit": "percent of the month's net operating profit",
+      "rules": [
+        "R18",
+        "R20"
+      ],
+      "what": "See the line above",
+      "proposed": true
+    },
+    "materiality_max": {
+      "value": "25000.00",
+      "unit": "PKR",
+      "rules": [
+        "R18",
+        "R20"
+      ],
+      "what": "See the two lines above",
+      "proposed": true
+    },
+    "materiality_no_profit": {
+      "value": null,
+      "unit": "to be decided",
+      "rules": [
+        "R18",
+        "R20"
+      ],
+      "what": "Material for a shop with no profit. The accountant offered 1 to 2 percent of a year's revenue, or 0.5 to 1.5 percent of total assets, and 25,000 at most",
+      "pending": "P1",
+      "until_then": "No amount is worked out. Every open item counts as material"
+    },
+    "cash_tax_head_total": {
+      "value": "250000.00",
+      "unit": "PKR",
+      "rules": [
+        "R43"
+      ],
+      "what": "Cash paid under one account head, as reported from section 21(l)",
+      "pending": "P6",
+      "until_then": "A warning only"
+    },
+    "cash_tax_single": {
+      "value": "25000.00",
+      "unit": "PKR",
+      "rules": [
+        "R43"
+      ],
+      "what": "One cash payment, as reported from section 21(l)",
+      "pending": "P6",
+      "until_then": "A warning only"
+    },
+    "restatement_needs_partner": {
+      "value": "yes",
+      "unit": "",
+      "rules": [
+        "R18"
+      ],
+      "what": "Opening a closed month again always needs the partner"
+    }
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Not verified. The founder reported this list from the accountant's answers. Nobody has checked a section number, a date or a rate. The list isn't complete. Until each line is verified, the product gives tax warnings only, and has no tax rate in it.",
+  "laws": [
+    {
+      "id": "L01",
+      "legislation": "Companies Act 2017",
+      "provisions": [
+        "182",
+        "220",
+        "225"
+      ],
+      "jurisdiction": "Pakistan",
+      "entity_type": "company",
+      "rules": [
+        "R06",
+        "R32",
+        "R18"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L02",
+      "legislation": "Income Tax Ordinance 2001",
+      "provisions": [
+        "20",
+        "21",
+        "22",
+        "23",
+        "29",
+        "32",
+        "149",
+        "153",
+        "155",
+        "161",
+        "174",
+        "182",
+        "205",
+        "236G",
+        "236H"
+      ],
+      "jurisdiction": "Pakistan",
+      "entity_type": "all",
+      "rules": [
+        "R13",
+        "R16",
+        "R26",
+        "R28",
+        "R30",
+        "R32",
+        "R43",
+        "R44"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L03",
+      "legislation": "Income Tax Rules 2002",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "all",
+      "rules": [
+        "R17",
+        "R32"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L04",
+      "legislation": "Sales Tax Act 1990",
+      "provisions": [
+        "7",
+        "8",
+        "8B",
+        "9",
+        "14",
+        "23",
+        "24",
+        "33",
+        "73"
+      ],
+      "jurisdiction": "Pakistan",
+      "entity_type": "registered persons",
+      "rules": [
+        "R08",
+        "R14",
+        "R44"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L05",
+      "legislation": "Sales Tax Rules 2006",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "registered persons",
+      "rules": [
+        "R14"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L06",
+      "legislation": "Punjab Sales Tax on Services Act 2012",
+      "provisions": [],
+      "jurisdiction": "Punjab",
+      "entity_type": "service providers",
+      "rules": [
+        "R14"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L07",
+      "legislation": "Partnership Act 1932",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "partnership",
+      "rules": [
+        "R06"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L08",
+      "legislation": "Employees' Old-Age Benefits Act 1976",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "employers",
+      "rules": [
+        "R15"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L09",
+      "legislation": "Provincial employees' social security legislation",
+      "provisions": [],
+      "jurisdiction": "Punjab",
+      "entity_type": "employers",
+      "rules": [
+        "R15"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L10",
+      "legislation": "SECP accounting frameworks",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "company",
+      "rules": [
+        "R13",
+        "R18"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L11",
+      "legislation": "Accounting and Financial Reporting Standards for Small-Sized Entities",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "small-sized entities",
+      "rules": [
+        "R13",
+        "R18",
+        "R25",
+        "R28"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L12",
+      "legislation": "Micro-entity accounting framework",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "micro entities",
+      "rules": [
+        "R18"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L13",
+      "legislation": "IFRS for SMEs",
+      "provisions": [],
+      "jurisdiction": "Pakistan",
+      "entity_type": "medium-sized entities, where it applies",
+      "rules": [
+        "R13",
+        "R18",
+        "R25"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    },
+    {
+      "id": "L14",
+      "legislation": "IAS 2, IAS 8, IAS 16 and IAS 21",
+      "provisions": [
+        "IAS 2",
+        "IAS 8",
+        "IAS 16",
+        "IAS 21"
+      ],
+      "jurisdiction": "Pakistan",
+      "entity_type": "where it applies",
+      "rules": [
+        "R13",
+        "R17",
+        "R18",
+        "R25",
+        "R28",
+        "R42"
+      ],
+      "effective_from": null,
+      "ends": null,
+      "official_source": null,
+      "verification": "not verified",
+      "accountant_approval": "not approved"
+    }
+  ],
+  "reported_retention": [
+    {
+      "records": "Income tax",
+      "years": "6",
+      "verification": "not verified"
+    },
+    {
+      "records": "Sales tax",
+      "years": "6, depending on the place and the period",
+      "verification": "not verified"
+    },
+    {
+      "records": "Company accounting records",
+      "years": "10",
+      "verification": "not verified"
+    }
+  ]
+}

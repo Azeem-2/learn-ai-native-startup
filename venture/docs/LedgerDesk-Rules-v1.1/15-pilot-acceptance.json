@@ -1,0 +1,153 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Targets only. There is no result: no pilot has run.",
+  "always_reported": [
+    "Correct automatic classifications",
+    "Incorrect automatic classifications",
+    "Correct escalations",
+    "Missed escalations",
+    "Unnecessary escalations",
+    "Coverage",
+    "Posting accuracy",
+    "Reconciliation results",
+    "Evidence completeness",
+    "The accountant's preparation and review time",
+    "The founder's time",
+    "How long customers took to answer",
+    "Real fees and costs",
+    "Whether customers really want to pay"
+  ],
+  "targets": [
+    {
+      "metric": "Participating businesses",
+      "target": "3",
+      "how": "Signed consent and a real close for each",
+      "result": null,
+      "min": "3"
+    },
+    {
+      "metric": "Bank lines",
+      "target": "about 660",
+      "how": "Counted from the statements",
+      "result": null
+    },
+    {
+      "metric": "Overall classification accuracy",
+      "target": "at least 95%",
+      "how": "Right ÷ all lines where the system named a category. Always shown with coverage",
+      "result": null,
+      "min": "95"
+    },
+    {
+      "metric": "Accuracy on low-risk lines posted alone",
+      "target": "at least 96%",
+      "how": "Right ÷ lines posted with no person",
+      "result": null,
+      "min": "96"
+    },
+    {
+      "metric": "High-risk treatment",
+      "target": "100%",
+      "how": "On the agreed test set",
+      "result": null,
+      "min": "100"
+    },
+    {
+      "metric": "Finding what needs a person",
+      "target": "100%",
+      "how": "Sent to a person ÷ lines the accountant says need one",
+      "result": null,
+      "min": "100"
+    },
+    {
+      "metric": "Duplicate entries",
+      "target": "0",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Entries that don't balance",
+      "target": "0",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Unexplained bank difference",
+      "target": "PKR 0.00",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Material open items at close",
+      "target": "0",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Evidence that can be traced",
+      "target": "100%",
+      "how": "",
+      "result": null,
+      "min": "100"
+    },
+    {
+      "metric": "Approvals by someone without the right",
+      "target": "0",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Data seen by another company",
+      "target": "0",
+      "how": "",
+      "result": null,
+      "max": "0"
+    },
+    {
+      "metric": "Less review time for the accountant",
+      "target": "at least 50%",
+      "how": "1 minus the time with Ledger Desk ÷ the time without it, for the same shop",
+      "result": null,
+      "min": "50"
+    },
+    {
+      "metric": "Hoped-for review time saving",
+      "target": "55 to 65%",
+      "how": "The same sum",
+      "result": null
+    },
+    {
+      "metric": "Review time for 100 lines",
+      "target": "under 60 minutes",
+      "how": "",
+      "result": null,
+      "under": "60"
+    },
+    {
+      "metric": "Customers who want to keep paying",
+      "target": "at least 2 of 3",
+      "how": "They say so in writing, with a price",
+      "result": null,
+      "min": "2"
+    },
+    {
+      "metric": "Months closed",
+      "target": "6",
+      "how": "",
+      "result": null,
+      "min": "6"
+    },
+    {
+      "metric": "Months tested blind",
+      "target": "at least 1",
+      "how": "",
+      "result": null,
+      "min": "1"
+    }
+  ]
+}

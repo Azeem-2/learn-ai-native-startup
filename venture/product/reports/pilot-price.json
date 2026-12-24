@@ -1,0 +1,10 @@
+{
+  "status": "A proposal from the founder's brief of 2026-12-14. Not in use: customers are shown 9,000 (src/billing/plans.ts). No customer has agreed to either. Decision P13 is open.",
+  "currency": "PKR",
+  "price": "15000.00",
+  "lines_included": 100,
+  "lines_in_a_block": 100,
+  "price_for_each_extra_block": null,
+  "partner_fee": "7500.00",
+  "partner_fee_for_each_extra_block": "3000.00"
+}

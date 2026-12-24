@@ -1,0 +1,13 @@
+# Does Claude pick the right tool, with the right arguments, through our real connector? Code checks it, not a judge.
+#   npx --prefix evals/runner promptfoo eval -c evals/connector/promptfooconfig.yaml -o evals/connector/results.json --no-cache
+#   node evals/connector/report.ts
+# SET=intents runs the dashboard set. It calls a paid model: about $0.60 for all 45 requests on Sonnet 5.5 at an
+# estimated 6,000 tokens in and 300 out each. That is an estimate, not a measurement. Ask the founder first.
+description: Ledger Desk's connector, as a made-up company
+prompts: ["{{q}}"]
+providers:
+  - id: file://provider.ts
+    label: claude-sonnet-5-5
+    config: { model: claude-sonnet-5-5 }
+tests: file://tests.ts
+evaluateOptions: { maxConcurrency: 3 }

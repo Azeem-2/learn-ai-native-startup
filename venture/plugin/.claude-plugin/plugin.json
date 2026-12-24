@@ -1,0 +1,7 @@
+{
+  "name": "ledger-desk",
+  "version": "0.1.0",
+  "description": "Your books in Claude: see where the monthly close stands, answer open questions and ask about your money. Needs a Ledger Desk account.",
+  "author": { "name": "Ledger Desk (working name)" },
+  "keywords": ["bookkeeping", "accounting", "small-business"]
+}

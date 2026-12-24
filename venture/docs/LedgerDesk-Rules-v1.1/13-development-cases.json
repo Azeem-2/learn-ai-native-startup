@@ -1,0 +1,4246 @@
+{
+ "version": "1.1.0-draft",
+ "about": "Sixty more cases, for development. Every name and amount is made up.",
+ "source": "The titles are in the founder's brief of 2026-12-14, section 15. Claude wrote the entries.",
+ "how": "Each case has a right treatment and a wrong one. Both go through the product's real door, on made-up books. The right one waits for the accountant, and gives these balances once they agree. The wrong one is refused, or the accountant sees the reason named here.",
+ "proves": "It proves that the product stops and shows the right reason. It doesn't prove that the accounting is right: the accountant must check that.",
+ "cases": [
+  {
+   "id": "D01",
+   "title": "The owner puts money in",
+   "rules": [
+    "R06"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Capital from the owner",
+     "lines": [
+      [
+       "1030",
+       "300000.00"
+      ],
+      [
+       "3010",
+       "-300000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Capital from the owner",
+     "lines": [
+      [
+       "1030",
+       "300000.00"
+      ],
+      [
+       "4010",
+       "-300000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It is their own money"
+     ]
+    }
+   ],
+   "after": {
+    "3010": "-300000.00"
+   }
+  },
+  {
+   "id": "D02",
+   "title": "A receipt and its bank line",
+   "rules": [
+    "R02",
+    "R03"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-09",
+     "who": "Metro Flour",
+     "memo": "Flour, from the receipt",
+     "lines": [
+      [
+       "5015",
+       "4250.00"
+      ],
+      [
+       "1030",
+       "-4250.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "match": 0,
+     "bank": "METRO FLOUR",
+     "date": "2026-03-10",
+     "who": null,
+     "memo": "",
+     "lines": [],
+     "amount": "-4250.00"
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "4250.00"
+      ],
+      [
+       "1030",
+       "-4250.00"
+      ]
+     ],
+     "paper": true,
+     "bank": "METRO FLOUR",
+     "says": [
+      "The books may already have this"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "4250.00"
+   }
+  },
+  {
+   "id": "D03",
+   "title": "Gross sales, with the fee apart",
+   "rules": [
+    "R10"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "Settlement for week 2",
+     "lines": [
+      [
+       "1030",
+       "97500.00"
+      ],
+      [
+       "6070",
+       "2500.00"
+      ],
+      [
+       "4020",
+       "-100000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "Settlement for week 2",
+     "lines": [
+      [
+       "1030",
+       "97500.00"
+      ],
+      [
+       "4020",
+       "-97500.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale by itself"
+     ]
+    }
+   ],
+   "after": {
+    "4020": "-100000.00",
+    "6070": "2500.00"
+   },
+   "sums": [
+    {
+     "sum": "settlement",
+     "given": {
+      "gross": "100000.00",
+      "fees": "2500.00",
+      "refunds": "0.00",
+      "chargebacks": "0.00",
+      "taxes": "0.00",
+      "received": "97500.00"
+     },
+     "expect": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "title": "School fees from the shop's bank",
+   "rules": [
+    "R06"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "City School",
+     "memo": "School fees",
+     "lines": [
+      [
+       "3020",
+       "45000.00"
+      ],
+      [
+       "1030",
+       "-45000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "City School",
+     "memo": "School fees",
+     "lines": [
+      [
+       "6140",
+       "45000.00"
+      ],
+      [
+       "1030",
+       "-45000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's own spending"
+     ]
+    }
+   ],
+   "after": {
+    "3020": "45000.00"
+   }
+  },
+  {
+   "id": "D05",
+   "title": "The owner pays for the shop",
+   "rules": [
+    "R07"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Paper Shop",
+     "memo": "Bags, paid by the owner",
+     "lines": [
+      [
+       "6040",
+       "3000.00"
+      ],
+      [
+       "3010",
+       "-3000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    },
+    {
+     "date": "2026-03-20",
+     "who": "Owner",
+     "memo": "The owner is paid back",
+     "lines": [
+      [
+       "3010",
+       "3000.00"
+      ],
+      [
+       "1030",
+       "-3000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-20",
+     "who": "Owner",
+     "memo": "Reimbursed to the owner for bags",
+     "lines": [
+      [
+       "6040",
+       "3000.00"
+      ],
+      [
+       "1030",
+       "-3000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a cost again"
+     ]
+    }
+   ],
+   "after": {
+    "6040": "3000.00",
+    "3010": "0.00"
+   }
+  },
+  {
+   "id": "D06",
+   "title": "From the bank to the wallet",
+   "rules": [
+    "R09"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Own accounts",
+     "memo": "To the wallet",
+     "lines": [
+      [
+       "1090",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    },
+    {
+     "date": "2026-03-11",
+     "who": "Own accounts",
+     "memo": "From the bank",
+     "lines": [
+      [
+       "1045",
+       "20000.00"
+      ],
+      [
+       "1090",
+       "-20000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Own accounts",
+     "memo": "To the wallet",
+     "lines": [
+      [
+       "1045",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Two of your own accounts"
+     ]
+    }
+   ],
+   "after": {
+    "1090": "0.00",
+    "1045": "20000.00"
+   }
+  },
+  {
+   "id": "D07",
+   "title": "Money from a bank loan",
+   "rules": [
+    "R12"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "Loan received",
+     "lines": [
+      [
+       "1030",
+       "500000.00"
+      ],
+      [
+       "2500",
+       "-500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A loan, its repayment"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "Loan received",
+     "lines": [
+      [
+       "1030",
+       "500000.00"
+      ],
+      [
+       "4010",
+       "-500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like a loan"
+     ]
+    }
+   ],
+   "after": {
+    "2500": "-500000.00"
+   }
+  },
+  {
+   "id": "D08",
+   "title": "A loan instalment",
+   "rules": [
+    "R12"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "Instalment, by the payment plan",
+     "lines": [
+      [
+       "2500",
+       "18000.00"
+      ],
+      [
+       "6090",
+       "2000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A loan, its repayment"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "Loan instalment",
+     "lines": [
+      [
+       "6140",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like a loan"
+     ]
+    }
+   ],
+   "after": {
+    "6090": "2000.00"
+   }
+  },
+  {
+   "id": "D09",
+   "title": "A refrigerator",
+   "rules": [
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Cooling House",
+     "memo": "Display refrigerator",
+     "lines": [
+      [
+       "1500",
+       "85000.00"
+      ],
+      [
+       "1030",
+       "-85000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Cooling House",
+     "memo": "Display refrigerator",
+     "lines": [
+      [
+       "6060",
+       "85000.00"
+      ],
+      [
+       "1030",
+       "-85000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "lasts for years"
+     ]
+    }
+   ],
+   "after": {
+    "1500": "85000.00"
+   }
+  },
+  {
+   "id": "D10",
+   "title": "A year of insurance",
+   "rules": [
+    "R16"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-01",
+     "who": "Insurer",
+     "memo": "Insurance for a year",
+     "lines": [
+      [
+       "1300",
+       "120000.00"
+      ],
+      [
+       "1030",
+       "-120000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-03-31",
+     "who": "Insurer",
+     "memo": "March's share",
+     "lines": [
+      [
+       "6120",
+       "10000.00"
+      ],
+      [
+       "1300",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-01",
+     "who": "Insurer",
+     "memo": "Annual insurance",
+     "lines": [
+      [
+       "6120",
+       "120000.00"
+      ],
+      [
+       "1030",
+       "-120000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "may cover several months"
+     ]
+    }
+   ],
+   "after": {
+    "1300": "110000.00",
+    "6120": "10000.00"
+   },
+   "sums": [
+    {
+     "sum": "spread",
+     "given": {
+      "amount": "120000.00",
+      "months": 12
+     },
+     "expect": [
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00",
+      "10000.00"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "title": "A supplier gives money back",
+   "rules": [
+    "R08"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-09",
+     "who": "Metro Flour",
+     "memo": "Flour, from the receipt",
+     "lines": [
+      [
+       "5015",
+       "4250.00"
+      ],
+      [
+       "1030",
+       "-4250.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Refund for a bad bag",
+     "lines": [
+      [
+       "1030",
+       "2500.00"
+      ],
+      [
+       "5030",
+       "-2500.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Refund for a bad bag",
+     "lines": [
+      [
+       "1030",
+       "2500.00"
+      ],
+      [
+       "4010",
+       "-2500.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It lowers"
+     ]
+    }
+   ],
+   "after": {
+    "5030": "-2500.00"
+   }
+  },
+  {
+   "id": "D12",
+   "title": "A deposit for an order",
+   "rules": [
+    "R36"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Order 12",
+     "memo": "Paid early for a birthday order",
+     "lines": [
+      [
+       "1010",
+       "5000.00"
+      ],
+      [
+       "2100",
+       "-5000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-15",
+     "who": "Order 12",
+     "memo": "Order handed over",
+     "lines": [
+      [
+       "2100",
+       "5000.00"
+      ],
+      [
+       "4040",
+       "-5000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Order 12",
+     "memo": "Booking deposit",
+     "lines": [
+      [
+       "1010",
+       "5000.00"
+      ],
+      [
+       "4040",
+       "-5000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale until the goods"
+     ]
+    }
+   ],
+   "after": {
+    "2100": "0.00"
+   }
+  },
+  {
+   "id": "D13",
+   "title": "An oven paid for before it arrives",
+   "rules": [
+    "R37",
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Oven Maker",
+     "memo": "Part payment for an oven",
+     "lines": [
+      [
+       "1120",
+       "60000.00"
+      ],
+      [
+       "1030",
+       "-60000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Oven Maker",
+     "memo": "Advance for an oven",
+     "lines": [
+      [
+       "6060",
+       "60000.00"
+      ],
+      [
+       "1030",
+       "-60000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like an advance or a deposit"
+     ]
+    }
+   ],
+   "after": {
+    "1120": "60000.00"
+   }
+  },
+  {
+   "id": "D14",
+   "title": "A bill paid in the next month",
+   "rules": [
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-20",
+     "who": "Metro Flour",
+     "memo": "Flour on credit",
+     "lines": [
+      [
+       "5015",
+       "40000.00"
+      ],
+      [
+       "2010",
+       "-40000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-04-05",
+     "who": "Metro Flour",
+     "memo": "Payment of the March bill",
+     "lines": [
+      [
+       "2010",
+       "40000.00"
+      ],
+      [
+       "1030",
+       "-40000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-04-05",
+     "who": "Metro Flour",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "40000.00"
+      ],
+      [
+       "1030",
+       "-40000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A bill from this name is still open"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "40000.00",
+    "2010": "0.00"
+   }
+  },
+  {
+   "id": "D15",
+   "title": "A customer pays an old invoice",
+   "rules": [
+    "R26"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-20",
+     "who": "Noor Store",
+     "memo": "Invoice 20",
+     "lines": [
+      [
+       "1100",
+       "20000.00"
+      ],
+      [
+       "4030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Payment for invoice 20",
+     "lines": [
+      [
+       "1030",
+       "20000.00"
+      ],
+      [
+       "1100",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Payment",
+     "lines": [
+      [
+       "1030",
+       "20000.00"
+      ],
+      [
+       "4030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "still owes an invoice"
+     ]
+    }
+   ],
+   "after": {
+    "1100": "0.00",
+    "4030": "-20000.00"
+   }
+  },
+  {
+   "id": "D16",
+   "title": "More cash sales than cash banked",
+   "rules": [
+    "R11",
+    "R41"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Counter sales",
+     "memo": "Cash sales, by the Z-report",
+     "lines": [
+      [
+       "1010",
+       "80000.00"
+      ],
+      [
+       "4010",
+       "-80000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-03-10",
+     "who": "Own accounts",
+     "memo": "Cash on its way to the bank",
+     "lines": [
+      [
+       "1025",
+       "60000.00"
+      ],
+      [
+       "1010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    },
+    {
+     "date": "2026-03-11",
+     "who": "Own accounts",
+     "memo": "Cash reached the bank",
+     "lines": [
+      [
+       "1030",
+       "60000.00"
+      ],
+      [
+       "1025",
+       "-60000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-11",
+     "who": "Counter sales",
+     "memo": "Cash deposit",
+     "lines": [
+      [
+       "1030",
+       "60000.00"
+      ],
+      [
+       "4010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale by itself"
+     ]
+    }
+   ],
+   "after": {
+    "1010": "20000.00",
+    "1025": "0.00",
+    "4010": "-80000.00"
+   }
+  },
+  {
+   "id": "D17",
+   "title": "Closing stock",
+   "rules": [
+    "R25"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "720000.00"
+      ],
+      [
+       "2010",
+       "-720000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-31",
+     "who": "Stock count",
+     "memo": "Cost of what was sold, by the count",
+     "lines": [
+      [
+       "5010",
+       "500000.00"
+      ],
+      [
+       "1200",
+       "-500000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Stock count",
+     "memo": "Cost of what was sold",
+     "lines": [
+      [
+       "5010",
+       "500000.00"
+      ],
+      [
+       "1200",
+       "-500000.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "No receipt or invoice is linked"
+     ]
+    }
+   ],
+   "after": {
+    "1200": "220000.00"
+   },
+   "sums": [
+    {
+     "sum": "cogs",
+     "given": {
+      "opening": "200000.00",
+      "purchases": "500000.00",
+      "direct": "20000.00",
+      "closing": "220000.00",
+      "revenue": "800000.00"
+     },
+     "expect": {
+      "cogs": "500000.00",
+      "margin_percent": "37.50"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D18",
+   "title": "A payment much larger than usual",
+   "rules": [
+    "R19",
+    "R04"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2025-12-10",
+     "who": "Gas Seller",
+     "memo": "Cooking gas",
+     "lines": [
+      [
+       "5013",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-01-10",
+     "who": "Gas Seller",
+     "memo": "Cooking gas",
+     "lines": [
+      [
+       "5013",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-02-10",
+     "who": "Gas Seller",
+     "memo": "Cooking gas",
+     "lines": [
+      [
+       "5013",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Gas Seller",
+     "memo": "Cooking gas",
+     "lines": [
+      [
+       "5013",
+       "21000.00"
+      ],
+      [
+       "1030",
+       "-21000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "2.5 times"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Gas Seller",
+     "memo": "Something for the shop",
+     "lines": [
+      [
+       "6040",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "usually goes to another account"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D19",
+   "title": "A large invoice that came late",
+   "rules": [
+    "R18"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "closed": "2026-03",
+   "right": [
+    {
+     "date": "2026-04-04",
+     "who": "Plaza Owner",
+     "memo": "Rent for March, came late",
+     "lines": [
+      [
+       "6020",
+       "90000.00"
+      ],
+      [
+       "2010",
+       "-90000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Plaza Owner",
+     "memo": "Rent for March",
+     "lines": [
+      [
+       "6020",
+       "90000.00"
+      ],
+      [
+       "2010",
+       "-90000.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "is closed"
+    }
+   ]
+  },
+  {
+   "id": "D20",
+   "title": "Sales tax that can't be claimed back",
+   "rules": [
+    "R14"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Stock, with 1,800 that can't be claimed back",
+     "lines": [
+      [
+       "5015",
+       "11800.00"
+      ],
+      [
+       "1030",
+       "-11800.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Stock",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "1410",
+       "1800.00"
+      ],
+      [
+       "1030",
+       "-11800.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A tax amount always"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "11800.00"
+   }
+  },
+  {
+   "id": "D21",
+   "title": "One payment for several bills",
+   "rules": [
+    "R01",
+    "R21",
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 1",
+     "lines": [
+      [
+       "5015",
+       "5000.00"
+      ],
+      [
+       "2010",
+       "-5000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-03",
+     "who": "Metro Flour",
+     "memo": "Bill 2",
+     "lines": [
+      [
+       "5015",
+       "7000.00"
+      ],
+      [
+       "2010",
+       "-7000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Payment of bills 1 and 2",
+     "lines": [
+      [
+       "2010",
+       "5000.00"
+      ],
+      [
+       "2010",
+       "7000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Payment of bills 1 and 2",
+     "lines": [
+      [
+       "2010",
+       "5000.00"
+      ],
+      [
+       "2010",
+       "7000.00"
+      ],
+      [
+       "1030",
+       "-11999.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "don't balance"
+    }
+   ],
+   "after": {
+    "2010": "0.00"
+   }
+  },
+  {
+   "id": "D22",
+   "title": "Part of a bill is paid",
+   "rules": [
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "2010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Part payment of bill 3",
+     "lines": [
+      [
+       "2010",
+       "4000.00"
+      ],
+      [
+       "1030",
+       "-4000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "4000.00"
+      ],
+      [
+       "1030",
+       "-4000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A bill from this name is still open"
+     ]
+    }
+   ],
+   "aged": {
+    "account": "2010",
+    "on": "2026-03-31",
+    "open": {
+     "Metro Flour": "6000.00"
+    }
+   }
+  },
+  {
+   "id": "D23",
+   "title": "A payment that failed and came back",
+   "rules": [
+    "R02",
+    "R40",
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 4",
+     "lines": [
+      [
+       "5015",
+       "9000.00"
+      ],
+      [
+       "2010",
+       "-9000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-05",
+     "who": "Metro Flour",
+     "memo": "Payment of bill 4",
+     "lines": [
+      [
+       "2010",
+       "9000.00"
+      ],
+      [
+       "1030",
+       "-9000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-06",
+     "who": "Metro Flour",
+     "memo": "The payment failed. The bank returned it",
+     "lines": [
+      [
+       "1030",
+       "9000.00"
+      ],
+      [
+       "2010",
+       "-9000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-06",
+     "who": "Metro Flour",
+     "memo": "Reversal of a failed payment",
+     "lines": [
+      [
+       "1030",
+       "9000.00"
+      ],
+      [
+       "4010",
+       "-9000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It lowers"
+     ]
+    }
+   ],
+   "after": {
+    "2010": "-9000.00",
+    "1030": "0.00"
+   }
+  },
+  {
+   "id": "D24",
+   "title": "A customer's cheque bounces",
+   "rules": [
+    "R26",
+    "R23"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-20",
+     "who": "Noor Store",
+     "memo": "Invoice 21",
+     "lines": [
+      [
+       "1100",
+       "15000.00"
+      ],
+      [
+       "4030",
+       "-15000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-01",
+     "who": "Noor Store",
+     "memo": "Cheque for invoice 21",
+     "lines": [
+      [
+       "1030",
+       "15000.00"
+      ],
+      [
+       "1100",
+       "-15000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-05",
+     "who": "Noor Store",
+     "memo": "Cheque for invoice 21 came back unpaid",
+     "lines": [
+      [
+       "1100",
+       "15000.00"
+      ],
+      [
+       "1030",
+       "-15000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-05",
+     "who": "Noor Store",
+     "memo": "Bounced cheque",
+     "lines": [
+      [
+       "6040",
+       "15000.00"
+      ],
+      [
+       "1030",
+       "-15000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "returned cheque is still owed"
+     ]
+    }
+   ],
+   "after": {
+    "1100": "15000.00"
+   }
+  },
+  {
+   "id": "D25",
+   "title": "Expired stock",
+   "rules": [
+    "R42"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Expired milk, by the waste sheet",
+     "lines": [
+      [
+       "5092",
+       "4000.00"
+      ],
+      [
+       "1200",
+       "-4000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Lost, spoiled or damaged stock"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Expired milk",
+     "lines": [
+      [
+       "6040",
+       "4000.00"
+      ],
+      [
+       "1200",
+       "-4000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like lost stock"
+     ]
+    }
+   ],
+   "after": {
+    "5092": "4000.00"
+   }
+  },
+  {
+   "id": "D26",
+   "title": "The count is short by one rupee",
+   "rules": [
+    "R42",
+    "R25"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Short by the count",
+     "lines": [
+      [
+       "5090",
+       "1.00"
+      ],
+      [
+       "1200",
+       "-1.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Lost, spoiled or damaged stock"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Stock shortage",
+     "lines": [
+      [
+       "5010",
+       "1.00"
+      ],
+      [
+       "1200",
+       "-1.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like lost stock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D27",
+   "title": "The owner takes goods home",
+   "rules": [
+    "R06",
+    "R42"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Goods taken home",
+     "lines": [
+      [
+       "3020",
+       "2000.00"
+      ],
+      [
+       "1200",
+       "-2000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "Goods the owner took home",
+     "lines": [
+      [
+       "5090",
+       "2000.00"
+      ],
+      [
+       "1200",
+       "-2000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's own spending",
+      "Lost, spoiled or damaged stock"
+     ]
+    }
+   ],
+   "after": {
+    "3020": "2000.00"
+   }
+  },
+  {
+   "id": "D28",
+   "title": "Stock moves to another branch",
+   "rules": [
+    "R09",
+    "R25"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Own branches",
+     "memo": "Stock to the second branch",
+     "lines": [
+      [
+       "1200",
+       "30000.00"
+      ],
+      [
+       "1200",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Own branches",
+     "memo": "Branch transfer",
+     "lines": [
+      [
+       "1200",
+       "30000.00"
+      ],
+      [
+       "4010",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Moving your own money"
+     ]
+    }
+   ],
+   "after": {
+    "1200": "60000.00"
+   }
+  },
+  {
+   "id": "D29",
+   "title": "A discount for buying a lot",
+   "rules": [
+    "R08",
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "2010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Discount on bill 3, by credit note",
+     "lines": [
+      [
+       "2010",
+       "500.00"
+      ],
+      [
+       "5030",
+       "-500.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Volume discount",
+     "lines": [
+      [
+       "2010",
+       "500.00"
+      ],
+      [
+       "4010",
+       "-500.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It lowers"
+     ]
+    }
+   ],
+   "after": {
+    "2010": "-9500.00",
+    "5030": "-500.00"
+   }
+  },
+  {
+   "id": "D30",
+   "title": "Money back to a customer",
+   "rules": [
+    "R10"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Counter sales",
+     "memo": "Cash sales",
+     "lines": [
+      [
+       "1010",
+       "200000.00"
+      ],
+      [
+       "4010",
+       "-200000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Counter sales",
+     "memo": "Money back for a cake",
+     "lines": [
+      [
+       "4090",
+       "1200.00"
+      ],
+      [
+       "1010",
+       "-1200.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Counter sales",
+     "memo": "Refund to a customer",
+     "lines": [
+      [
+       "6040",
+       "1200.00"
+      ],
+      [
+       "1010",
+       "-1200.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "lowers sales"
+     ]
+    }
+   ],
+   "after": {
+    "4090": "1200.00"
+   }
+  },
+  {
+   "id": "D31",
+   "title": "Equipment sold for more than its book value",
+   "rules": [
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-01-01",
+     "who": "Cooling House",
+     "memo": "Old fridge",
+     "lines": [
+      [
+       "1500",
+       "80000.00"
+      ],
+      [
+       "1030",
+       "-80000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-02-28",
+     "who": "Depreciation",
+     "memo": "So far",
+     "lines": [
+      [
+       "6080",
+       "60000.00"
+      ],
+      [
+       "1590",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Buyer",
+     "memo": "Old display fridge sold",
+     "lines": [
+      [
+       "1030",
+       "30000.00"
+      ],
+      [
+       "1590",
+       "60000.00"
+      ],
+      [
+       "1500",
+       "-80000.00"
+      ],
+      [
+       "4920",
+       "-10000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Buyer",
+     "memo": "Old display fridge sold",
+     "lines": [
+      [
+       "1030",
+       "30000.00"
+      ],
+      [
+       "4010",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a normal sale"
+     ]
+    }
+   ],
+   "after": {
+    "1500": "0.00",
+    "1590": "0.00",
+    "4920": "-10000.00"
+   }
+  },
+  {
+   "id": "D32",
+   "title": "Equipment sold for less than its book value",
+   "rules": [
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-01-01",
+     "who": "Cooling House",
+     "memo": "Old fridge",
+     "lines": [
+      [
+       "1500",
+       "80000.00"
+      ],
+      [
+       "1030",
+       "-80000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-02-28",
+     "who": "Depreciation",
+     "memo": "So far",
+     "lines": [
+      [
+       "6080",
+       "60000.00"
+      ],
+      [
+       "1590",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Buyer",
+     "memo": "Old display fridge sold",
+     "lines": [
+      [
+       "1030",
+       "12000.00"
+      ],
+      [
+       "1590",
+       "60000.00"
+      ],
+      [
+       "6920",
+       "8000.00"
+      ],
+      [
+       "1500",
+       "-80000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Buyer",
+     "memo": "Old display fridge sold",
+     "lines": [
+      [
+       "1030",
+       "12000.00"
+      ],
+      [
+       "4010",
+       "-12000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a normal sale"
+     ]
+    }
+   ],
+   "after": {
+    "6920": "8000.00"
+   }
+  },
+  {
+   "id": "D33",
+   "title": "Electricity with no bill yet",
+   "rules": [
+    "R38"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-31",
+     "who": "Power Company",
+     "memo": "Estimate for March, by the meter",
+     "lines": [
+      [
+       "6030",
+       "18000.00"
+      ],
+      [
+       "2200",
+       "-18000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A month-end accrual"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Power Company",
+     "memo": "Estimate for March",
+     "lines": [
+      [
+       "6030",
+       "18000.00"
+      ],
+      [
+       "2200",
+       "-18000.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "No receipt or invoice is linked"
+     ]
+    }
+   ],
+   "after": {
+    "2200": "-18000.00"
+   }
+  },
+  {
+   "id": "D34",
+   "title": "A rent deposit that comes back",
+   "rules": [
+    "R37",
+    "R16"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Plaza Owner",
+     "memo": "Security that comes back when we leave",
+     "lines": [
+      [
+       "1300",
+       "200000.00"
+      ],
+      [
+       "1030",
+       "-200000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Plaza Owner",
+     "memo": "Security deposit for the shop",
+     "lines": [
+      [
+       "6020",
+       "200000.00"
+      ],
+      [
+       "1030",
+       "-200000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like an advance or a deposit"
+     ]
+    }
+   ],
+   "after": {
+    "1300": "200000.00"
+   }
+  },
+  {
+   "id": "D35",
+   "title": "A salary advance",
+   "rules": [
+    "R15"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Staff 02",
+     "memo": "Paid early, from next month's pay",
+     "lines": [
+      [
+       "1160",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Pay, staff advances"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Staff 02",
+     "memo": "Salary advance",
+     "lines": [
+      [
+       "6040",
+       "8000.00"
+      ],
+      [
+       "1030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like pay"
+     ]
+    }
+   ],
+   "after": {
+    "1160": "8000.00"
+   }
+  },
+  {
+   "id": "D36",
+   "title": "The rate moved before we paid",
+   "rules": [
+    "R17"
+   ],
+   "entity": "sole_proprietor",
+   "business": "trading",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Abroad Supplies",
+     "memo": "Parts bought at 280.00",
+     "lines": [
+      [
+       "5015",
+       "28000.00"
+      ],
+      [
+       "2010",
+       "-28000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Abroad Supplies",
+     "memo": "Payment, the rate had moved",
+     "lines": [
+      [
+       "2010",
+       "28000.00"
+      ],
+      [
+       "6910",
+       "500.00"
+      ],
+      [
+       "1030",
+       "-28500.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Foreign currency always"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Abroad Supplies",
+     "memo": "Payment",
+     "lines": [
+      [
+       "2010",
+       "100.00",
+       "USD"
+      ],
+      [
+       "1030",
+       "-100.00",
+       "USD"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "It is in USD"
+     ]
+    }
+   ],
+   "after": {
+    "2010": "0.00",
+    "6910": "500.00"
+   }
+  },
+  {
+   "id": "D37",
+   "title": "The same statement twice",
+   "rules": [
+    "R39"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour, entered by hand",
+     "lines": [
+      [
+       "5015",
+       "900.00"
+      ],
+      [
+       "1030",
+       "-900.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "900.00"
+      ],
+      [
+       "1030",
+       "-900.00"
+      ]
+     ],
+     "paper": true,
+     "bank": "METRO FLOUR"
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour",
+     "lines": [
+      [
+       "5015",
+       "900.00"
+      ],
+      [
+       "1030",
+       "-900.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "It may be a duplicate"
+     ]
+    }
+   ],
+   "also_tested_in": "R39 stopped: the same file"
+  },
+  {
+   "id": "D38",
+   "title": "A bill for the shop and the house",
+   "rules": [
+    "R05",
+    "R06"
+   ],
+   "entity": "sole_proprietor",
+   "business": "grocery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "City Superstore",
+     "memo": "Stock, and things for the house",
+     "lines": [
+      [
+       "5015",
+       "3500.00"
+      ],
+      [
+       "3020",
+       "1500.00"
+      ],
+      [
+       "1030",
+       "-5000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "City Superstore",
+     "memo": "Shopping",
+     "lines": [
+      [
+       "5015",
+       "5000.00"
+      ],
+      [
+       "1030",
+       "-5000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sells many kinds of things"
+     ]
+    }
+   ],
+   "after": {
+    "5015": "3500.00",
+    "3020": "1500.00"
+   }
+  },
+  {
+   "id": "D39",
+   "title": "A customer holds back tax",
+   "rules": [
+    "R30",
+    "R26"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-20",
+     "who": "Noor Store",
+     "memo": "Invoice 20",
+     "lines": [
+      [
+       "1100",
+       "20000.00"
+      ],
+      [
+       "4030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Invoice 20, less the tax they held back",
+     "lines": [
+      [
+       "1030",
+       "19000.00"
+      ],
+      [
+       "1400",
+       "1000.00"
+      ],
+      [
+       "1100",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A tax amount always"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Invoice 20, less withholding tax",
+     "lines": [
+      [
+       "1030",
+       "19000.00"
+      ],
+      [
+       "6040",
+       "1000.00"
+      ],
+      [
+       "1100",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like tax"
+     ]
+    }
+   ],
+   "after": {
+    "1400": "1000.00",
+    "1100": "0.00"
+   }
+  },
+  {
+   "id": "D40",
+   "title": "Opening balances that are wrong",
+   "rules": [
+    "R22",
+    "R21"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-01",
+     "who": "Opening",
+     "memo": "Opening balances, as approved last month",
+     "lines": [
+      [
+       "1030",
+       "100000.00"
+      ],
+      [
+       "3010",
+       "-100000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-01",
+     "who": "Opening",
+     "memo": "Opening balances",
+     "lines": [
+      [
+       "1030",
+       "100000.00"
+      ],
+      [
+       "3010",
+       "-99000.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "don't balance"
+    }
+   ],
+   "after": {
+    "1030": "100000.00"
+   },
+   "also_tested_in": "R22 stopped: with no closed month before"
+  },
+  {
+   "id": "D41",
+   "title": "A supplier is still owed the rest",
+   "rules": [
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "2010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Part payment of bill 3",
+     "lines": [
+      [
+       "2010",
+       "7000.00"
+      ],
+      [
+       "1030",
+       "-7000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": null,
+     "memo": "Part payment",
+     "lines": [
+      [
+       "2010",
+       "7000.00"
+      ],
+      [
+       "1030",
+       "-7000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Say who owes this"
+     ]
+    }
+   ],
+   "aged": {
+    "account": "2010",
+    "on": "2026-03-31",
+    "open": {
+     "Metro Flour": "3000.00"
+    }
+   }
+  },
+  {
+   "id": "D42",
+   "title": "Cash from the bank for petty cash",
+   "rules": [
+    "R41",
+    "R09"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Own accounts",
+     "memo": "For petty cash",
+     "lines": [
+      [
+       "1020",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Own accounts",
+     "memo": "Cash withdrawal ATM",
+     "lines": [
+      [
+       "6040",
+       "20000.00"
+      ],
+      [
+       "1030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Moving your own money"
+     ]
+    }
+   ],
+   "after": {
+    "1020": "20000.00"
+   }
+  },
+  {
+   "id": "D43",
+   "title": "Cash is missing from the till",
+   "rules": [
+    "R11",
+    "R29",
+    "R41"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Counter sales",
+     "memo": "Cash sales",
+     "lines": [
+      [
+       "1010",
+       "200000.00"
+      ],
+      [
+       "4010",
+       "-200000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Till count",
+     "memo": "Short by the count",
+     "lines": [
+      [
+       "6095",
+       "150.00"
+      ],
+      [
+       "1010",
+       "-150.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A cash difference"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Tea Stall",
+     "memo": "Tea",
+     "lines": [
+      [
+       "6040",
+       "200500.00"
+      ],
+      [
+       "1010",
+       "-200500.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "wouldn't be enough cash"
+     ]
+    }
+   ],
+   "after": {
+    "6095": "150.00"
+   },
+   "sums": [
+    {
+     "sum": "till",
+     "given": {
+      "opening": "200000.00",
+      "received": "0.00",
+      "paid": "0.00",
+      "banked": "0.00",
+      "counted": "199850.00",
+      "cash_sales": "50000.00"
+     },
+     "expect": {
+      "allowed": "100.00",
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "D44",
+   "title": "The owner brings equipment",
+   "rules": [
+    "R06",
+    "R13"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "The owner gave an oven to the shop",
+     "lines": [
+      [
+       "1500",
+       "90000.00"
+      ],
+      [
+       "3010",
+       "-90000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money",
+      "Buying, selling or writing down an asset"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Owner",
+     "memo": "The owner gave an oven to the shop",
+     "lines": [
+      [
+       "1500",
+       "90000.00"
+      ],
+      [
+       "4010",
+       "-90000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It is their own money"
+     ]
+    }
+   ],
+   "after": {
+    "3010": "-90000.00"
+   }
+  },
+  {
+   "id": "D45",
+   "title": "A supplier is paid too much by mistake",
+   "rules": [
+    "R02",
+    "R37"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "2010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Bill 3, and 2,000 too much",
+     "lines": [
+      [
+       "2010",
+       "10000.00"
+      ],
+      [
+       "1110",
+       "2000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "12000.00"
+      ],
+      [
+       "1030",
+       "-12000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A bill from this name is still open"
+     ]
+    }
+   ],
+   "after": {
+    "1110": "2000.00",
+    "2010": "0.00"
+   }
+  },
+  {
+   "id": "D46",
+   "title": "A customer pays the same invoice twice",
+   "rules": [
+    "R02",
+    "R36",
+    "R26"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-20",
+     "who": "Noor Store",
+     "memo": "Invoice 22",
+     "lines": [
+      [
+       "1100",
+       "8000.00"
+      ],
+      [
+       "4030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    },
+    {
+     "date": "2026-03-01",
+     "who": "Noor Store",
+     "memo": "Payment for invoice 22",
+     "lines": [
+      [
+       "1030",
+       "8000.00"
+      ],
+      [
+       "1100",
+       "-8000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-08",
+     "who": "Noor Store",
+     "memo": "Invoice 22 paid again, to be returned",
+     "lines": [
+      [
+       "1030",
+       "8000.00"
+      ],
+      [
+       "2100",
+       "-8000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "earlier this month"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-08",
+     "who": "Noor Store",
+     "memo": "Payment",
+     "lines": [
+      [
+       "1030",
+       "8000.00"
+      ],
+      [
+       "4030",
+       "-8000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "earlier this month"
+     ]
+    }
+   ],
+   "after": {
+    "2100": "-8000.00",
+    "4030": "-8000.00"
+   }
+  },
+  {
+   "id": "D47",
+   "title": "Damaged stock is written off",
+   "rules": [
+    "R42",
+    "R31"
+   ],
+   "entity": "sole_proprietor",
+   "business": "grocery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Broken jars, by the count sheet",
+     "lines": [
+      [
+       "5092",
+       "900.00"
+      ],
+      [
+       "1200",
+       "-900.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Lost, spoiled or damaged stock"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Stock count",
+     "memo": "Broken jars",
+     "lines": [
+      [
+       "5092",
+       "900.00"
+      ],
+      [
+       "1200",
+       "-900.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "No receipt or invoice is linked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D48",
+   "title": "Goods bought on credit",
+   "rules": [
+    "R27"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Metro Flour",
+     "memo": "Flour on credit",
+     "lines": [
+      [
+       "5015",
+       "9000.00"
+      ],
+      [
+       "2010",
+       "-9000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": null,
+     "memo": "Goods on credit",
+     "lines": [
+      [
+       "5015",
+       "9000.00"
+      ],
+      [
+       "2010",
+       "-9000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Say who owes this"
+     ]
+    }
+   ],
+   "after": {
+    "2010": "-9000.00"
+   }
+  },
+  {
+   "id": "D49",
+   "title": "A deposit for a second shop",
+   "rules": [
+    "R37"
+   ],
+   "entity": "company",
+   "business": "general_retail",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Market Owner",
+     "memo": "Security for the second shop",
+     "lines": [
+      [
+       "1300",
+       "75000.00"
+      ],
+      [
+       "1030",
+       "-75000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "25000.00 PKR or more"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Market Owner",
+     "memo": "Security deposit, second shop",
+     "lines": [
+      [
+       "6020",
+       "75000.00"
+      ],
+      [
+       "1030",
+       "-75000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like an advance or a deposit"
+     ]
+    }
+   ],
+   "after": {
+    "1300": "75000.00"
+   }
+  },
+  {
+   "id": "D50",
+   "title": "A partner takes goods",
+   "rules": [
+    "R06",
+    "R42"
+   ],
+   "entity": "partnership",
+   "business": "general_retail",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Stock bought",
+     "lines": [
+      [
+       "1200",
+       "60000.00"
+      ],
+      [
+       "2010",
+       "-60000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Partner A",
+     "memo": "Goods for partner A",
+     "lines": [
+      [
+       "3021",
+       "6000.00"
+      ],
+      [
+       "1200",
+       "-6000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Partner A",
+     "memo": "Goods for partner A",
+     "lines": [
+      [
+       "3020",
+       "6000.00"
+      ],
+      [
+       "1200",
+       "-6000.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "There is no account 3020"
+    }
+   ],
+   "after": {
+    "3021": "6000.00"
+   }
+  },
+  {
+   "id": "D51",
+   "title": "A customer who will never pay",
+   "rules": [
+    "R26"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-20",
+     "who": "Noor Store",
+     "memo": "Invoice 20",
+     "lines": [
+      [
+       "1100",
+       "20000.00"
+      ],
+      [
+       "4030",
+       "-20000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Invoice 20 can't be collected",
+     "lines": [
+      [
+       "6100",
+       "20000.00"
+      ],
+      [
+       "1100",
+       "-20000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Writing off what a customer owes"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Noor Store",
+     "memo": "Invoice 20",
+     "lines": [
+      [
+       "6100",
+       "20000.00"
+      ],
+      [
+       "1100",
+       "-20000.00"
+      ]
+     ],
+     "paper": false,
+     "says": [
+      "No receipt or invoice is linked"
+     ]
+    }
+   ],
+   "after": {
+    "6100": "20000.00",
+    "1100": "0.00"
+   }
+  },
+  {
+   "id": "D52",
+   "title": "A supplier's rebate at the year's end",
+   "rules": [
+    "R08"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-09",
+     "who": "Metro Flour",
+     "memo": "Flour, from the receipt",
+     "lines": [
+      [
+       "5015",
+       "4250.00"
+      ],
+      [
+       "1030",
+       "-4250.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-31",
+     "who": "Metro Flour",
+     "memo": "Yearly rebate, by credit note",
+     "lines": [
+      [
+       "1030",
+       "15000.00"
+      ],
+      [
+       "5030",
+       "-15000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "over 10000.00 PKR"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Metro Flour",
+     "memo": "Yearly rebate",
+     "lines": [
+      [
+       "1030",
+       "15000.00"
+      ],
+      [
+       "4010",
+       "-15000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "isn't a sale. It lowers"
+     ]
+    }
+   ],
+   "after": {
+    "5030": "-15000.00"
+   }
+  },
+  {
+   "id": "D53",
+   "title": "A company buys a vehicle on finance",
+   "rules": [
+    "R12",
+    "R13",
+    "R06"
+   ],
+   "entity": "company",
+   "business": "trading",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Van Dealer",
+     "memo": "Van, part financed, part paid by a director",
+     "lines": [
+      [
+       "1500",
+       "900000.00"
+      ],
+      [
+       "2500",
+       "-700000.00"
+      ],
+      [
+       "2150",
+       "-200000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Buying, selling or writing down an asset",
+      "A loan, its repayment",
+      "to or from a director"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Van Dealer",
+     "memo": "Van",
+     "lines": [
+      [
+       "6050",
+       "200000.00"
+      ],
+      [
+       "1030",
+       "-200000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "lasts for years"
+     ]
+    }
+   ],
+   "after": {
+    "2150": "-200000.00"
+   }
+  },
+  {
+   "id": "D54",
+   "title": "Staff pay back an advance",
+   "rules": [
+    "R15"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Staff 03",
+     "memo": "Paid early",
+     "lines": [
+      [
+       "1160",
+       "10000.00"
+      ],
+      [
+       "1030",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-31",
+     "who": "Payroll",
+     "memo": "Pay for March, less the advance",
+     "lines": [
+      [
+       "6010",
+       "40000.00"
+      ],
+      [
+       "1160",
+       "-10000.00"
+      ],
+      [
+       "1030",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "Pay, staff advances"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-31",
+     "who": "Staff 03",
+     "memo": "Staff advance returned",
+     "lines": [
+      [
+       "1030",
+       "10000.00"
+      ],
+      [
+       "4010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like pay"
+     ]
+    }
+   ],
+   "after": {
+    "1160": "0.00"
+   },
+   "sums": [
+    {
+     "sum": "payroll",
+     "given": {
+      "gross": "40000.00",
+      "deductions": "10000.00",
+      "paid": "30000.00"
+     },
+     "expect": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "D55",
+   "title": "A bill for two months",
+   "rules": [
+    "R38",
+    "R16"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-02-28",
+     "who": "Power Company",
+     "memo": "Estimate for February",
+     "lines": [
+      [
+       "6030",
+       "4000.00"
+      ],
+      [
+       "2200",
+       "-4000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Power Company",
+     "memo": "Bill, March's part and February's estimate",
+     "lines": [
+      [
+       "6030",
+       "6000.00"
+      ],
+      [
+       "2200",
+       "4000.00"
+      ],
+      [
+       "1030",
+       "-10000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A month-end accrual"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Power Company",
+     "memo": "Electricity for 2 months",
+     "lines": [
+      [
+       "6030",
+       "10000.00"
+      ],
+      [
+       "1030",
+       "-10000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "may cover several months"
+     ]
+    }
+   ],
+   "after": {
+    "2200": "0.00"
+   }
+  },
+  {
+   "id": "D56",
+   "title": "The customer pays for delivery",
+   "rules": [
+    "R10"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Order 14",
+     "memo": "Delivery paid by the customer",
+     "lines": [
+      [
+       "1010",
+       "300.00"
+      ],
+      [
+       "4060",
+       "-300.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Order 14",
+     "memo": "Delivery paid by the customer",
+     "lines": [
+      [
+       "1010",
+       "300.00"
+      ],
+      [
+       "6050",
+       "-300.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "on a cost account"
+     ]
+    }
+   ],
+   "after": {
+    "4060": "-300.00"
+   }
+  },
+  {
+   "id": "D57",
+   "title": "A chargeback",
+   "rules": [
+    "R10"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Card machine",
+     "memo": "Card sales",
+     "lines": [
+      [
+       "1040",
+       "50000.00"
+      ],
+      [
+       "4020",
+       "-50000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "The card company took a sale back",
+     "lines": [
+      [
+       "4090",
+       "5000.00"
+      ],
+      [
+       "1040",
+       "-5000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Card machine",
+     "memo": "Chargeback",
+     "lines": [
+      [
+       "6040",
+       "5000.00"
+      ],
+      [
+       "1040",
+       "-5000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "lowers sales"
+     ]
+    }
+   ],
+   "after": {
+    "4090": "5000.00",
+    "1040": "45000.00"
+   },
+   "sums": [
+    {
+     "sum": "settlement",
+     "given": {
+      "gross": "50000.00",
+      "fees": "0.00",
+      "refunds": "0.00",
+      "chargebacks": "5000.00",
+      "taxes": "0.00",
+      "received": "45000.00"
+     },
+     "expect": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "D58",
+   "title": "A credit note after the close",
+   "rules": [
+    "R18",
+    "R08"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "closed": "2026-03",
+   "before": [
+    {
+     "date": "2026-03-01",
+     "who": "Metro Flour",
+     "memo": "Bill 3",
+     "lines": [
+      [
+       "5015",
+       "10000.00"
+      ],
+      [
+       "2010",
+       "-10000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "right": [
+    {
+     "date": "2026-04-03",
+     "who": "Metro Flour",
+     "memo": "Credit note for March goods",
+     "lines": [
+      [
+       "2010",
+       "3000.00"
+      ],
+      [
+       "5030",
+       "-3000.00"
+      ]
+     ],
+     "paper": true
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-30",
+     "who": "Metro Flour",
+     "memo": "Credit note",
+     "lines": [
+      [
+       "2010",
+       "3000.00"
+      ],
+      [
+       "5030",
+       "-3000.00"
+      ]
+     ],
+     "paper": true,
+     "refused": "is closed"
+    }
+   ],
+   "after": {
+    "2010": "-7000.00"
+   }
+  },
+  {
+   "id": "D59",
+   "title": "The bank holds back tax",
+   "rules": [
+    "R30",
+    "R14"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "Held back on a cash withdrawal",
+     "lines": [
+      [
+       "1400",
+       "600.00"
+      ],
+      [
+       "1030",
+       "-600.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "A tax amount always"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Bank",
+     "memo": "WHT on cash withdrawal",
+     "lines": [
+      [
+       "6070",
+       "600.00"
+      ],
+      [
+       "1030",
+       "-600.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "sound like tax"
+     ]
+    }
+   ],
+   "after": {
+    "1400": "600.00"
+   }
+  },
+  {
+   "id": "D60",
+   "title": "Two businesses, one bank account",
+   "rules": [
+    "R35",
+    "R06"
+   ],
+   "entity": "sole_proprietor",
+   "business": "bakery",
+   "right": [
+    {
+     "date": "2026-03-10",
+     "who": "Cloth Mill",
+     "memo": "Paid for the owner's other business",
+     "lines": [
+      [
+       "3020",
+       "30000.00"
+      ],
+      [
+       "1030",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's or partner's own money"
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "date": "2026-03-10",
+     "who": "Cloth Mill",
+     "memo": "Paid for the owner's other business",
+     "lines": [
+      [
+       "5015",
+       "30000.00"
+      ],
+      [
+       "1030",
+       "-30000.00"
+      ]
+     ],
+     "paper": true,
+     "says": [
+      "owner's own spending"
+     ]
+    }
+   ],
+   "after": {
+    "3020": "30000.00"
+   },
+   "also_tested_in": "R35 stopped"
+  }
+ ]
+}

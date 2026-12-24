@@ -1,0 +1,15 @@
+# Copy to .dev.vars (git-ignored) for `npm run dev`. These are made-up values for this computer only.
+DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54330/postgres
+AUTH_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54330/postgres
+BETTER_AUTH_SECRET=a-local-secret-that-protects-nothing-0123456789
+SIGNING_KEY=a-local-signing-key-that-protects-nothing
+SIGNING_KEY_PREVIOUS=off
+OPS_KEY=a-local-operator-key-that-protects-nothing
+WHATSAPP_APP_SECRET=off
+WHATSAPP_ACCESS_TOKEN=off
+WHATSAPP_PHONE_NUMBER_ID=off
+WHATSAPP_VERIFY_TOKEN=off
+STRIPE_SECRET_KEY=off
+STRIPE_WEBHOOK_SECRET=off
+STRIPE_PRICE_ID=off
+FILE_SCANNER_KEY=off

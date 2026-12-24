@@ -1,0 +1,11 @@
+# The same cases as promptfooconfig.yaml, asked of the connector on this computer (local.ts). EVAL_MODEL picks the model.
+#   npx --prefix evals/runner promptfoo eval -c evals/connector/promptfooconfig.local.yaml -o evals/connector/results.json --no-cache
+# It calls a paid model. Ask the founder first.
+description: Ledger Desk's connector on this computer, as a made-up company
+prompts: ["{{q}}"]
+providers:
+  - id: file://local.ts
+    label: claude-sonnet-5-5 (local)
+    config: { model: claude-sonnet-5-5 }
+tests: file://tests.ts
+evaluateOptions: { maxConcurrency: 3 }

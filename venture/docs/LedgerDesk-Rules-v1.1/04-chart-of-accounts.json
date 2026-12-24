@@ -1,0 +1,839 @@
+{
+  "version": "1.1.0-draft",
+  "status": "Draft. The founder reported these values from the accountant's answers of 2026-12-14. The accountant hasn't approved this version. A code marked proposed was never given by the accountant.",
+  "entity_types": {
+    "sole_proprietor": "Sole proprietor",
+    "partnership": "Partnership",
+    "company": "Limited company"
+  },
+  "business_types": {
+    "bakery": "Bakery or café",
+    "grocery": "Grocery or departmental store",
+    "general_retail": "General retail shop",
+    "hardware": "Hardware or sanitary merchant",
+    "pharmacy": "Pharmacy",
+    "trading": "Small trading business"
+  },
+  "templates": {
+    "bakery": "Codes marked bakery are added",
+    "grocery": "Codes marked grocery are added",
+    "general_retail": "Codes marked general_retail are added",
+    "hardware": "The common accounts only. The accountant must approve a hardware template (P7)",
+    "pharmacy": "The common accounts only. No template was given (P7)",
+    "trading": "The common accounts only. No template was given (P7)"
+  },
+  "review_kinds": {
+    "owner": [
+      "R06",
+      "An owner's or partner's own money always needs the accountant."
+    ],
+    "director": [
+      "R06",
+      "Money to or from a director always needs the accountant."
+    ],
+    "loan": [
+      "R12",
+      "A loan, its repayment or its markup always needs the accountant."
+    ],
+    "tax": [
+      "R14",
+      "A tax amount always needs the accountant."
+    ],
+    "payroll": [
+      "R15",
+      "Pay, staff advances and deductions always need the accountant."
+    ],
+    "asset": [
+      "R13",
+      "Buying, selling or writing down an asset always needs the accountant."
+    ],
+    "stock-loss": [
+      "R42",
+      "Lost, spoiled or damaged stock always needs the accountant."
+    ],
+    "suspense": [
+      "R20",
+      "An unresolved item always needs the accountant, and so does moving it."
+    ],
+    "cash": [
+      "R11",
+      "A cash difference always needs the accountant."
+    ],
+    "write-off": [
+      "R26",
+      "Writing off what a customer owes always needs the accountant."
+    ],
+    "foreign": [
+      "R17",
+      "Foreign currency always needs the accountant."
+    ],
+    "accrual": [
+      "R38",
+      "A month-end accrual needs the accountant."
+    ]
+  },
+  "accounts": [
+    {
+      "code": "1010",
+      "name": "Cash in Till",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1020",
+      "name": "Petty Cash Imprest",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1025",
+      "name": "Cash in Transit",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1030",
+      "name": "Main Operating Bank",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "bank": true
+    },
+    {
+      "code": "1040",
+      "name": "POS and Merchant Clearing",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1045",
+      "name": "Mobile Wallet Clearing",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "bank": true
+    },
+    {
+      "code": "1090",
+      "name": "Inter-Bank Transfer Clearing",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1100",
+      "name": "Accounts Receivable",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1110",
+      "name": "Supplier Advances",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "note": "The accountant asked for the account and gave no code"
+    },
+    {
+      "code": "1120",
+      "name": "Capital Equipment Advances",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "asset",
+      "note": "The accountant asked for the account and gave no code"
+    },
+    {
+      "code": "1150",
+      "name": "Due from Directors",
+      "kind": "asset",
+      "entity": [
+        "company"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "director"
+    },
+    {
+      "code": "1160",
+      "name": "Staff Advances",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "payroll",
+      "owner_only": true,
+      "note": "The accountant asked for the account and gave no code"
+    },
+    {
+      "code": "1200",
+      "name": "Merchandise Inventory",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1300",
+      "name": "Prepayments and Security Deposits",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "1400",
+      "name": "Advance Income Tax and WHT Receivable",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "tax"
+    },
+    {
+      "code": "1410",
+      "name": "Recoverable Sales Tax",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "tax",
+      "note": "The accountant asked for the account and gave no code"
+    },
+    {
+      "code": "1500",
+      "name": "Fixed Assets",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "asset"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated Depreciation",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "asset"
+    },
+    {
+      "code": "2010",
+      "name": "Accounts Payable",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "2100",
+      "name": "Customer Advances",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "2150",
+      "name": "Due to Directors",
+      "kind": "liability",
+      "entity": [
+        "company"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "director"
+    },
+    {
+      "code": "2200",
+      "name": "Accrued Expenses Payable",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "accrual"
+    },
+    {
+      "code": "2300",
+      "name": "Sales Tax Control",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "tax"
+    },
+    {
+      "code": "2310",
+      "name": "PRA Tax Payable",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "tax"
+    },
+    {
+      "code": "2400",
+      "name": "Withholding Tax Payable",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "tax"
+    },
+    {
+      "code": "2410",
+      "name": "EOBI and Social Security Payable",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "payroll",
+      "owner_only": true,
+      "note": "Rule 15 asks for it and no code was given"
+    },
+    {
+      "code": "2500",
+      "name": "Loans and Financing",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "loan"
+    },
+    {
+      "code": "2900",
+      "name": "Suspense and Unresolved Clearing",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "suspense",
+      "note": "How it is shown, and its normal side, are open: decision P4"
+    },
+    {
+      "code": "2910",
+      "name": "Unexplained Outgoing Payments",
+      "kind": "asset",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "suspense",
+      "note": "Unknown money that went out isn't a debt. The database needs one kind, so it is kept as an asset until decision P4. It must be zero when a month closes"
+    },
+    {
+      "code": "2920",
+      "name": "Unexplained Incoming Receipts",
+      "kind": "liability",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "suspense",
+      "note": "Kept as a liability until decision P4. It must be zero when a month closes"
+    },
+    {
+      "code": "3010",
+      "name": "Share Capital",
+      "kind": "equity",
+      "entity": [
+        "company"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3010",
+      "name": "Owner Capital",
+      "kind": "equity",
+      "entity": [
+        "sole_proprietor"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3011",
+      "name": "Partner A Capital",
+      "kind": "equity",
+      "entity": [
+        "partnership"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner",
+      "note": "Partner C is 3013, and so on to 3019"
+    },
+    {
+      "code": "3012",
+      "name": "Partner B Capital",
+      "kind": "equity",
+      "entity": [
+        "partnership"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3020",
+      "name": "Owner Drawings",
+      "kind": "equity",
+      "entity": [
+        "sole_proprietor"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3021",
+      "name": "Partner A Drawings or Current Account",
+      "kind": "equity",
+      "entity": [
+        "partnership"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner",
+      "note": "Partner C is 3023, and so on to 3029"
+    },
+    {
+      "code": "3022",
+      "name": "Partner B Drawings or Current Account",
+      "kind": "equity",
+      "entity": [
+        "partnership"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3030",
+      "name": "Retained Earnings",
+      "kind": "equity",
+      "entity": [
+        "company"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "3030",
+      "name": "Accumulated Profits",
+      "kind": "equity",
+      "entity": [
+        "sole_proprietor",
+        "partnership"
+      ],
+      "business": "all",
+      "status": "supplied",
+      "review": "owner"
+    },
+    {
+      "code": "4010",
+      "name": "Retail Sales, Cash",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "4011",
+      "name": "Taxable Merchandise Sales",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "grocery"
+      ],
+      "status": "proposed"
+    },
+    {
+      "code": "4012",
+      "name": "Exempt Merchandise Sales",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "grocery"
+      ],
+      "status": "proposed"
+    },
+    {
+      "code": "4013",
+      "name": "Third Schedule Merchandise Sales",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "grocery"
+      ],
+      "status": "proposed",
+      "note": "Which goods belong here needs the law to be checked first"
+    },
+    {
+      "code": "4020",
+      "name": "Retail Sales, Card and Digital",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "4030",
+      "name": "Credit and Wholesale Sales",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "4040",
+      "name": "Custom Cake Sales",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "proposed"
+    },
+    {
+      "code": "4050",
+      "name": "Catering Revenue",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "proposed"
+    },
+    {
+      "code": "4060",
+      "name": "Delivery Charges to Customers",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed"
+    },
+    {
+      "code": "4090",
+      "name": "Sales Returns and Discounts",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "4095",
+      "name": "Seasonal Markdowns",
+      "kind": "income",
+      "entity": "all",
+      "business": [
+        "general_retail"
+      ],
+      "status": "proposed"
+    },
+    {
+      "code": "4910",
+      "name": "Foreign Exchange Gains",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "foreign"
+    },
+    {
+      "code": "4920",
+      "name": "Gain on Asset Disposal",
+      "kind": "income",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "asset"
+    },
+    {
+      "code": "5010",
+      "name": "Cost of Goods Sold or Purchases",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "note": "Purchases or cost of goods sold, by the stock method the accountant approves for the company"
+    },
+    {
+      "code": "5011",
+      "name": "Bakery Ingredients",
+      "kind": "expense",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "supplied"
+    },
+    {
+      "code": "5012",
+      "name": "Bakery Packaging",
+      "kind": "expense",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "supplied"
+    },
+    {
+      "code": "5013",
+      "name": "Direct Kitchen Fuel",
+      "kind": "expense",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "supplied"
+    },
+    {
+      "code": "5015",
+      "name": "Merchandise Purchases",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "5016",
+      "name": "Import and Clearing Charges",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "tax"
+    },
+    {
+      "code": "5020",
+      "name": "Freight-In",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "5030",
+      "name": "Purchase Returns and Supplier Refunds",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "note": "The accountant asked for the account and gave no code"
+    },
+    {
+      "code": "5090",
+      "name": "Inventory Wastage and Shrinkage",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "stock-loss"
+    },
+    {
+      "code": "5091",
+      "name": "Bakery Spoilage",
+      "kind": "expense",
+      "entity": "all",
+      "business": [
+        "bakery"
+      ],
+      "status": "supplied",
+      "review": "stock-loss"
+    },
+    {
+      "code": "5092",
+      "name": "Expired and Damaged Inventory",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "stock-loss"
+    },
+    {
+      "code": "6010",
+      "name": "Salaries and Wages",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "payroll",
+      "owner_only": true
+    },
+    {
+      "code": "6020",
+      "name": "Shop Rent",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6030",
+      "name": "Utilities",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6040",
+      "name": "Packaging and Store Consumables",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6045",
+      "name": "Carry Bags and Labels",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6050",
+      "name": "Delivery and Van Fuel",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6060",
+      "name": "Repairs and Maintenance",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6065",
+      "name": "Shop Display and Merchandising",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6070",
+      "name": "Bank and Merchant Charges",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "note": "The bank statement is enough evidence"
+    },
+    {
+      "code": "6075",
+      "name": "E-Commerce and Courier COD Fees",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied"
+    },
+    {
+      "code": "6080",
+      "name": "Depreciation Expense",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "asset"
+    },
+    {
+      "code": "6090",
+      "name": "Finance Cost and Markup",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "supplied",
+      "review": "loan"
+    },
+    {
+      "code": "6095",
+      "name": "Cash Over and Short",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "cash",
+      "note": "Rule 11 needs somewhere for an approved difference"
+    },
+    {
+      "code": "6100",
+      "name": "Bad Debts",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "write-off",
+      "note": "Rule 26 needs somewhere for an approved write-off"
+    },
+    {
+      "code": "6120",
+      "name": "Insurance",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed"
+    },
+    {
+      "code": "6130",
+      "name": "Software and Subscriptions",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed"
+    },
+    {
+      "code": "6140",
+      "name": "Legal and Professional Fees",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed"
+    },
+    {
+      "code": "6910",
+      "name": "Foreign Exchange Losses",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "foreign"
+    },
+    {
+      "code": "6920",
+      "name": "Loss on Asset Disposal",
+      "kind": "expense",
+      "entity": "all",
+      "business": "all",
+      "status": "proposed",
+      "review": "asset"
+    }
+  ],
+  "outside_the_ledger": [
+    "Tax adjustments are kept in a schedule beside the books, never in an account, so a real cost stays visible even when tax doesn't allow it."
+  ]
+}

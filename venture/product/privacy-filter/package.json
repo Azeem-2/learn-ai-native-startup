@@ -1,0 +1,8 @@
+{
+  "name": "@ledger-desk/privacy-filter",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "weights": "node download.ts", "start": "node server.ts", "check": "node check.ts" },
+  "dependencies": { "@huggingface/transformers": "4.3.2", "zod": "^4.6.7" }
+}

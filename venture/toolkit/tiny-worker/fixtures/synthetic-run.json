@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "note": "Hand-written to match the Messages API's shape. Not a real model answer. run.ts writes fixtures/recorded-run.json from a real run.",
+  "replies": [
+    { "stop_reason": "tool_use", "usage": { "input_tokens": 620, "output_tokens": 45 }, "content": [ { "type": "tool_use", "id": "toolu_synthetic_1", "name": "lookupCategories", "input": {} } ] },
+    { "stop_reason": "end_turn", "usage": { "input_tokens": 1010, "output_tokens": 48 }, "content": [ { "type": "text", "text": "{\"category\": \"Ingredients\", \"reason\": \"Metro Flour Supply sells flour, which goes into products.\"}" } ] }
+  ]
+}

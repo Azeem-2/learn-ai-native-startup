@@ -1,0 +1,7 @@
+# Who has authority over this record. Roles only: never a real person's name.
+# The expert is the ONLY approver. No AI and no tool may ever be added here.
+version: "0.1"
+approval_authorities:
+  - actors: [human:expert]
+takedown_authorities:
+  actors: [human:expert]

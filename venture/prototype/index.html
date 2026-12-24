@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your March books (made-up example)</title>
+<style>
+:root{--paper:#f4f6f3;--ink:#17231d;--soft:#5b6a61;--line:#d5dcd5;--card:#fff;--go:#1d5c43;--goink:#fff;--mark:#f2dfa7}
+@media (prefers-color-scheme:dark){:root{--paper:#121a16;--ink:#e9efe9;--soft:#9fb0a5;--line:#2c3a32;--card:#1a2520;--go:#8fd3b0;--goink:#0d1a13;--mark:#54461a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:0 auto;padding:16px 16px 64px}
+.prop{background:var(--mark);font-size:14px;text-align:center;padding:6px 12px;margin:0}
+h1{font-size:24px;line-height:1.25;margin:20px 0 4px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.amount{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+button,textarea{font:inherit;color:inherit}
+button{min-height:48px;width:100%;border-radius:8px;border:1px solid var(--line);background:transparent;padding:8px 14px;margin-top:8px;text-align:left;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--goink);text-align:center;font-weight:600}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:10px}
+label{display:block;margin-bottom:4px}
+h1:focus{outline:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+footer{margin-top:40px;border-top:1px solid var(--line)}
+</style>
+<p class="prop">Made-up shop, made-up numbers. Nothing is saved or sent.</p>
+<main id="app" aria-live="polite"></main>
+<script>
+// A prop for step 14: one interaction, no server, no AI. Every name and amount is made up.
+const lines = [
+  ["Card Settlements, 22 days", "8,412.00", "Sales"], ["Corner Property", "-1,100.00", "Rent"], ["Paper Barn", "-42.50", "Office supplies"],
+  ["Cloud Hosting Co", "-29.00", "Software"], ["Light and Power", "-186.40", "Electricity"], ["Thread Wholesale", "-2,310.75", "Stock"],
+];
+const questions = [
+  { who: "Corner Market", amount: "64.20", day: "Tuesday 3 March", ask: "What was this for?", picks: ["For the shop", "For me or my family", "Some of both"] },
+  { who: "Transfer, no name", amount: "500.00", day: "Friday 13 March", ask: "Who was this to, and what for?", picks: [] },
+  { who: "Paper Barn", amount: "42.50", day: "Monday 16 March", ask: "You also paid them $42.50 on 12 March. Were these two purchases?", picks: ["Yes, two purchases", "No, it's one, charged twice"] },
+];
+const started = Date.now(), log = [], answers = []; let at = 0;
+const note = (what) => log.push(`${((Date.now() - started) / 1000).toFixed(0)} s: ${what}`);
+const app = document.getElementById("app");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const show = (...kids) => { app.replaceChildren(...kids, facilitator()); scrollTo(0, 0); const h = app.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+
+function facilitator() {
+  const out = el("pre", { className: "soft", style: "white-space:pre-wrap" }), d = el("details", {}, el("summary", { className: "soft", textContent: "For the person running the session" }), out);
+  d.ontoggle = () => { out.textContent = log.join("\n") || "Nothing yet"; };
+  return el("footer", {}, d);
+}
+function start() {
+  const done = el("details", { className: "card" }, el("summary", { textContent: "See the 41 lines that are done" }),
+    el("table", {}, ...lines.map(([a, b, c]) => el("tr", {}, el("td", {}, a, el("br"), el("span", { className: "soft", textContent: c })), el("td", { className: "amount", textContent: b })))),
+    el("p", { className: "soft", textContent: "…and 35 more." }));
+  done.ontoggle = () => note(done.open ? "opened the list of finished lines" : "closed the list");
+  const go = el("button", { className: "main", textContent: "Answer 3 questions" }); go.onclick = () => { note("started the questions"); ask(); };
+  show(el("h1", { textContent: "Your March books are nearly done" }), el("p", { textContent: "41 of 44 bank lines are sorted. 3 need you." }), go, done);
+}
+function ask() {
+  const q = questions[at]; note(`saw question ${at + 1}`);
+  const box = el("textarea", { id: "words" }), next = (a, how) => { answers[at] = a; note(`question ${at + 1}: ${how}`); at += 1; at < questions.length ? ask() : check(); };
+  const send = el("button", { className: "main", textContent: "Send" }), skip = el("button", { textContent: "I don't know" }), hint = el("p", { className: "soft", role: "status" });
+  send.onclick = () => { if (box.value.trim()) next(box.value.trim(), "wrote an answer"); else { note(`question ${at + 1}: pressed Send with nothing written`); hint.textContent = "Write a few words first, or choose “I don't know”."; box.focus(); } };
+  skip.onclick = () => next("I don't know", "said they don't know");
+  show(el("h1", { textContent: q.ask }),
+    el("div", { className: "card" }, el("h2", {}, q.who, " ", el("span", { className: "amount", textContent: `$${q.amount}` })), el("span", { className: "soft", textContent: `${q.day}. Question ${at + 1} of ${questions.length}` })),
+    ...q.picks.map((p) => { const b = el("button", { textContent: p }); b.onclick = () => next(p, `chose “${p}”`); return b; }),
+    el("div", { style: "margin-top:20px" }, el("label", { htmlFor: "words", textContent: q.picks.length ? "Or say it in your own words" : "A few words are enough" }), box, hint), send, skip);
+}
+function check() {
+  note("reached the summary");
+  const go = el("button", { className: "main", textContent: "Send to my accountant" }), back = el("button", { textContent: "Change my answers" });
+  go.onclick = () => { note("sent to the accountant"); end(); }; back.onclick = () => { note("went back to change answers"); at = 0; ask(); };
+  show(el("h1", { textContent: "Check your answers" }),
+    el("div", { className: "card" }, el("table", {}, ...questions.map((q, i) => el("tr", {}, el("td", {}, `${q.who}, $${q.amount}`, el("br"), el("strong", { textContent: answers[i] })))))),
+    el("p", { textContent: "An accountant checks the whole month and signs it. Nothing is final until then." }), go, back);
+}
+function end() {
+  show(el("h1", { textContent: "Sent. Your accountant has March" }), el("p", { textContent: "You'll hear when it's signed, or if they have a question. In this example nobody was told, and nothing was saved." }));
+}
+start();
+</script>
+</html>
